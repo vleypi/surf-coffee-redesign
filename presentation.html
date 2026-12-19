@@ -1,0 +1,3899 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surf Coffee® — Презентация редизайна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Строго 4 цвета проекта */
+  --brand: #5D483A;
+  --tint:  #F4EFEA;
+  --white: #FFFFFF;
+  --black: #000000;
+  --muted: rgba(0, 0, 0, .62);
+  --soft:  rgba(93, 72, 58, .55);
+  --line:  rgba(93, 72, 58, .22);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000000; color: var(--black); font-family: 'Manrope', sans-serif; }
+body { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 28px 0; }
+
+/* Режим показа как в PowerPoint (по умолчанию) */
+body.present-mode {
+  margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: #000000;
+}
+body.present-mode .deck {
+  position: relative; width: 1920px; height: 1080px; gap: 0; flex: none;
+  transform-origin: center center;
+}
+body.present-mode .slide {
+  display: none; position: absolute; inset: 0;
+}
+body.present-mode .slide.is-active {
+  display: grid;
+}
+body.present-mode .slide.s1.is-active,
+body.present-mode .slide.s2.is-active,
+body.present-mode .slide.s3.is-active,
+body.present-mode .slide.s4.is-active,
+body.present-mode .slide.s-pers.is-active,
+body.present-mode .slide.s7.is-active,
+body.present-mode .slide.s8.is-active,
+body.present-mode .slide.s9.is-active,
+body.present-mode .slide.s10.is-active,
+body.present-mode .slide.s11.is-active,
+body.present-mode .slide.s12.is-active,
+body.present-mode .slide.s13.is-active,
+body.present-mode .slide.s14.is-active,
+body.present-mode .slide.s15.is-active,
+body.present-mode .slide.s16.is-active,
+body.present-mode .slide.s17.is-active,
+body.present-mode .slide.s18.is-active,
+body.present-mode .slide.s19.is-active,
+body.present-mode .slide.s20.is-active,
+body.present-mode .slide.s21.is-active,
+body.present-mode .slide.s22.is-active {
+  display: block;
+}
+
+/* Нижняя панель управления PowerPoint (скрыта при печати в PDF) */
+.ppt-bar {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 200;
+  display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
+  background: rgba(0, 0, 0, .84); backdrop-filter: blur(14px); color: var(--white);
+  border: 2px solid rgba(255, 255, 255, .16); font-size: 13px; font-weight: 600;
+  transition: opacity .25s ease;
+}
+body.present-mode.idle .ppt-bar { opacity: .22; }
+.ppt-bar:hover { opacity: 1 !important; }
+.ppt-btn {
+  appearance: none; border: 0; background: transparent; color: rgba(255,255,255,.86);
+  height: 34px; min-width: 34px; padding: 0 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: inherit; cursor: pointer; transition: background .15s, color .15s;
+}
+.ppt-btn:hover { background: rgba(255,255,255,.16); color: var(--white); }
+.ppt-btn:disabled { opacity: .32; cursor: default; background: transparent; }
+.ppt-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ppt-count {
+  min-width: 62px; text-align: center; font-variant-numeric: tabular-nums;
+  color: rgba(255,255,255,.92); user-select: none;
+}
+.ppt-sep { width: 2px; height: 18px; background: rgba(255,255,255,.18); margin: 0 4px; }
+
+/* Холст слайда 16:9 (1920 × 1080) */
+.deck { width: 1920px; display: flex; flex-direction: column; gap: 32px; }
+.slide {
+  position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--white); color: var(--black);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, .4);
+}
+.serif { font-family: 'Prata', Georgia, serif; font-weight: 400; }
+
+/* ================= СЛАЙД 1: ТИТУЛЬНЫЙ ================= */
+.s1 {
+  background: var(--white);
+}
+.s1-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s1-photo-wrap {
+  position: absolute; left: 996px; top: 220px; width: 552px; height: 552px;
+  border-radius: 50%; overflow: hidden; z-index: 3;
+}
+.s1-photo-wrap img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+  display: block;
+  filter: brightness(.96) contrast(1.03) saturate(.96) sepia(.05);
+}
+
+.s1-content {
+  position: relative; z-index: 4; width: 980px; height: 100%;
+  padding: 96px 0 96px 124px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.s1-brand {
+  display: inline-flex; align-items: center; gap: 16px;
+}
+.s1-brand img { height: 48px; width: auto; display: block; }
+.s1-brand span {
+  font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--black);
+}
+
+.s1-main { max-width: 820px; }
+.s1-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 86px; line-height: 98px; letter-spacing: -1.4px;
+  color: var(--black); text-transform: uppercase;
+}
+.s1-title em { font-style: normal; color: var(--brand); display: block; }
+.s1-sub {
+  margin-top: 22px; font-size: 30px; line-height: 40px; font-weight: 600;
+  letter-spacing: -0.015em; color: var(--black);
+}
+.s1-desc {
+  margin-top: 26px;
+  font-size: 20px; line-height: 31px; font-weight: 400; color: var(--muted); max-width: 680px;
+}
+
+.s1-author-kicker {
+  font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--brand);
+}
+.s1-author-name {
+  margin-top: 8px; font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 30px; line-height: 36px; letter-spacing: -0.3px; color: var(--black);
+}
+.s1-author-meta {
+  margin-top: 5px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--muted);
+}
+
+/* ================= ОБЩИЕ ОПОРНЫЕ ЭЛЕМЕНТЫ SNNA (СЛАЙДЫ 2–22) ================= */
+.sn-mini {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--brand);
+}
+.sn-mini img { height: 24px; width: auto; display: block; }
+.sn-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 62px; line-height: 70px; letter-spacing: -1px; color: var(--brand);
+}
+.sn-sub {
+  margin-top: 22px; font-size: 18px; line-height: 28px; color: var(--muted); max-width: 350px;
+}
+.sn-num {
+  font-size: 16px; font-weight: 600; letter-spacing: 0.08em; color: rgba(93, 72, 58, .55);
+}
+
+/* ================= СЛАЙД 2: О ПРОЕКТЕ (в системе и масштабе Слайда 1) ================= */
+.s2 {
+  background: var(--white);
+}
+.s2-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s2-content {
+  position: relative; z-index: 4; width: 880px; height: 100%;
+  padding: 96px 0 96px 124px;
+  display: flex; flex-direction: column;
+}
+.s2-main { max-width: 740px; margin: auto 0; }
+.s2-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 86px; line-height: 98px; letter-spacing: -1.4px;
+  color: var(--black); text-transform: uppercase;
+}
+.s2-title em { font-style: normal; color: var(--brand); display: block; }
+.s2-sub {
+  margin-top: 22px; font-size: 30px; line-height: 40px; font-weight: 600;
+  letter-spacing: -0.015em; color: var(--black);
+}
+.s2-desc {
+  margin-top: 26px;
+  font-size: 20px; line-height: 31px; font-weight: 400; color: var(--muted); max-width: 650px;
+}
+
+.s2-node {
+  position: absolute; z-index: 4;
+  display: flex; align-items: center; gap: 28px;
+  transform: translateY(-50%);
+}
+.s2-node-1 { left: 1114px; top: 282px; width: 670px; }
+.s2-node-2 { left: 1032px; top: 540px; width: 660px; }
+.s2-node-3 { left: 1244px; top: 810px; width: 590px; }
+.s2-badge {
+  flex: none; width: 80px; height: 80px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .38);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 28px; line-height: 1; color: var(--white);
+  background: transparent;
+}
+.s2-node-2 .s2-badge {
+  background: var(--tint); border-color: var(--tint); color: var(--brand);
+}
+.s2-node-body h3 {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 32px; line-height: 38px; color: var(--white);
+}
+.s2-node-body p {
+  margin-top: 8px; font-size: 18px; line-height: 27px; font-weight: 400;
+  color: rgba(255, 255, 255, .80);
+}
+
+/* ================= СЛАЙД 3: ЦИФРЫ ФРАНШИЗЫ (Выпуклая волна с круглым фото + метрики как на сайте) ================= */
+.s3 {
+  background: var(--white);
+}
+.s3-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s3-top {
+  position: relative; z-index: 4;
+  padding: 96px 124px 0;
+  display: flex; flex-direction: column; gap: 112px;
+}
+.s3-hero { max-width: 980px; }
+.s3-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 86px; line-height: 96px; letter-spacing: -1.4px;
+  color: var(--black); text-transform: uppercase;
+}
+.s3-title em { font-style: normal; color: var(--brand); }
+.s3-sub {
+  margin-top: 20px; font-size: 24px; line-height: 34px; font-weight: 500;
+  color: var(--muted);
+}
+
+/* Круглое фото обжарки, выпукло поднимающееся из блока */
+.s3-photo-wrap {
+  position: absolute; left: 1265px; top: 260px; width: 512px; height: 512px;
+  border-radius: 50%; overflow: hidden; z-index: 3;
+}
+.s3-photo-wrap img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 44% 52%;
+  display: block;
+  filter: brightness(.96) contrast(1.03) saturate(.96) sepia(.05);
+}
+
+/* Метрики 1-в-1 со стилем сайта (без кружков, без описаний и без выделения цветом) */
+.s3-nums {
+  position: absolute; left: 124px; top: 668px; z-index: 4;
+  display: grid; grid-template-columns: 452px 452px; gap: 76px 84px;
+}
+.s3-num-item b {
+  display: block;
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 74px; line-height: 80px; letter-spacing: -1.2px;
+  color: var(--white); white-space: nowrap;
+}
+.s3-num-item span {
+  display: block; margin-top: 12px;
+  font-size: 26px; line-height: 32px; font-weight: 400;
+  color: rgba(255, 255, 255, .74);
+}
+
+/* ================= СЛАЙД 4: АУДИТ САЙТА (Волна слева + скриншот /open + проблемы справа) ================= */
+.s4 {
+  background: var(--white);
+}
+.s4-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s4-left {
+  position: relative; z-index: 4; width: 960px; height: 100%;
+  padding: 96px 0 96px 124px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.s4-brand {
+  display: inline-flex; align-items: center; gap: 16px;
+}
+.s4-brand img { height: 48px; width: auto; display: block; }
+.s4-brand span {
+  font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--white);
+}
+.s4-screen {
+  width: 784px; height: 490px; border-radius: 22px; overflow: hidden;
+  background: var(--white);
+}
+.s4-screen img {
+  width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;
+}
+.s4-keep {
+  width: 784px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
+}
+.s4-keep-label {
+  grid-column: 1 / -1; margin-bottom: -20px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .58);
+}
+.s4-keep-item b {
+  display: block; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--white);
+}
+.s4-keep-item span {
+  display: block; margin-top: 6px; font-size: 15px; line-height: 22px;
+  color: rgba(255, 255, 255, .74);
+}
+
+.s4-right {
+  position: absolute; left: 1124px; top: 0; right: 124px; height: 100%; z-index: 4;
+  padding: 96px 0 96px;
+  display: flex; flex-direction: column; justify-content: center; gap: 68px;
+}
+.s4-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 76px; line-height: 86px; letter-spacing: -1.4px;
+  color: var(--black); text-transform: uppercase; white-space: nowrap;
+}
+.s4-title em { font-style: normal; color: var(--brand); }
+.s4-sub {
+  margin-top: 20px; font-size: 22px; line-height: 31px; font-weight: 500;
+  color: var(--muted);
+}
+.s4-probs-kicker {
+  font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--brand); margin-bottom: 26px;
+}
+.s4-probs {
+  display: flex; flex-direction: column; gap: 34px;
+}
+.s4-prob h3 {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 30px; line-height: 36px; color: var(--black);
+}
+.s4-prob p {
+  margin-top: 6px; font-size: 18px; line-height: 27px; color: var(--muted);
+  max-width: 600px;
+}
+
+/* ================= СЛАЙДЫ 5–6: ПЕРСОНЫ (Профиль сверху + волна с 3 колонками и шкалами снизу) ================= */
+.s-pers {
+  background: var(--white);
+}
+.s-pers-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s-pers-top {
+  position: absolute; left: 124px; right: 124px; top: 96px; z-index: 4;
+  display: flex; flex-direction: column; gap: 62px;
+}
+.s-pers-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 64px;
+}
+.s-pers-identity {
+  display: flex; align-items: center; gap: 48px;
+}
+.s-pers-photo {
+  width: 276px; height: 276px; flex: none;
+  border-radius: 50%; overflow: hidden;
+}
+.s-pers-photo img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+  display: block;
+  filter: brightness(.96) contrast(1.03) saturate(.96) sepia(.05);
+}
+.s-pers-meta {
+  max-width: 680px;
+}
+.s-pers-kicker {
+  font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--brand); margin-bottom: 12px;
+}
+.s-pers-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 68px; line-height: 76px; letter-spacing: -1.2px;
+  color: var(--black); text-transform: uppercase; white-space: nowrap;
+}
+.s-pers-title em { font-style: normal; color: var(--brand); }
+.s-pers-sub {
+  margin-top: 16px; font-size: 20px; line-height: 30px; font-weight: 400;
+  color: var(--muted); max-width: 620px;
+}
+.s-pers-nums {
+  display: flex; align-items: flex-start; gap: 64px; flex: none;
+}
+.s-pers-num b {
+  display: block; font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 48px; line-height: 54px; letter-spacing: -0.8px; color: var(--black);
+  white-space: nowrap;
+}
+.s-pers-num span {
+  display: block; margin-top: 8px; font-size: 16px; line-height: 22px;
+  font-weight: 400; color: var(--muted); max-width: 200px;
+}
+
+.s-pers-grid {
+  position: absolute; left: 124px; right: 124px; top: 656px; bottom: 84px; z-index: 4;
+  display: grid; grid-template-columns: 1.22fr 1fr; gap: 112px; align-items: stretch;
+}
+.s-pers-blocks {
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.s-pers-block h3 {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 29px; line-height: 36px; color: var(--white);
+}
+.s-pers-block p {
+  margin-top: 7px; font-size: 18px; line-height: 26px;
+  color: rgba(255, 255, 255, .82); max-width: 630px;
+}
+.s-pers-bars {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 6px 0 18px;
+}
+.s-bar-row { display: flex; flex-direction: column; gap: 14px; }
+.s-bar-top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  font-size: 19px; font-weight: 600; color: var(--white);
+}
+.s-bar-top span {
+  font-size: 16px; font-weight: 500; color: rgba(255, 255, 255, .74);
+  white-space: nowrap;
+}
+.s-bar-track {
+  width: 100%; height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  overflow: hidden;
+}
+.s-bar-fill {
+  height: 100%; border-radius: 999px;
+  background: var(--white);
+}
+
+/* ================= СЛАЙД 7: JTBD (Верхняя волна + чистая сетка 3×2 из 6 сценариев ПР2) ================= */
+.s7 {
+  background: var(--white);
+}
+.s7-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s7-head {
+  position: absolute; left: 124px; right: 124px; top: 96px; z-index: 4;
+  display: flex; flex-direction: column; gap: 52px;
+}
+.s7-brand {
+  display: flex; align-items: center; gap: 16px;
+}
+.s7-brand img { width: 48px; height: 48px; display: block; }
+.s7-brand span {
+  font-size: 28px; font-weight: 700; letter-spacing: -0.4px; color: var(--white);
+}
+.s7-title-row {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 64px;
+}
+.s7-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 72px; line-height: 78px; letter-spacing: -1.4px;
+  color: var(--white); text-transform: uppercase; white-space: nowrap;
+}
+.s7-sub {
+  font-size: 20px; line-height: 30px; font-weight: 400;
+  color: rgba(255, 255, 255, .82); max-width: 480px; text-align: right;
+  padding-bottom: 6px;
+}
+
+.s7-grid {
+  position: absolute; left: 124px; right: 124px; top: 446px; bottom: 88px; z-index: 4;
+  display: grid; grid-template-columns: 1088px 504px; column-gap: 80px; align-items: stretch;
+}
+.s7-group {
+  display: flex; flex-direction: column;
+}
+.s7-group-kicker {
+  font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--brand); margin-bottom: 28px;
+}
+.s7-group-list {
+  flex: 1; display: grid; row-gap: 54px; align-content: start;
+}
+.s7-group-list.cols-2 {
+  grid-template-columns: 504px 504px; column-gap: 80px;
+}
+.s7-group-list.cols-1 {
+  grid-template-columns: 504px;
+}
+.s7-item {
+  display: flex; flex-direction: column;
+}
+.s7-item-num {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 40px; line-height: 44px; color: var(--brand);
+}
+.s7-item h3 {
+  margin-top: 14px; font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 26px; line-height: 33px; color: var(--black);
+}
+.s7-item-need {
+  margin-top: 10px; font-size: 17px; line-height: 26px; color: var(--muted);
+}
+.s7-item-sol {
+  margin-top: 12px; font-size: 16px; line-height: 24px; color: var(--muted);
+}
+.s7-item-sol strong {
+  color: var(--black); font-weight: 700;
+}
+
+/* ================= СЛАЙД 8: КОНКУРЕНТЫ (5 прямых слева + 2 косвенных и ориентир на правой волне) ================= */
+.s8 {
+  background: var(--white);
+}
+.s8-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s8-left {
+  position: absolute; left: 124px; top: 96px; bottom: 88px; width: 972px; z-index: 4;
+  display: flex; flex-direction: column;
+}
+.s8-title {
+  margin-top: 52px; font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 72px; line-height: 80px; letter-spacing: -1.4px;
+  color: var(--black); text-transform: uppercase; white-space: nowrap;
+}
+.s8-title em { font-style: normal; color: var(--brand); }
+.s8-sub {
+  margin-top: 14px; font-size: 19px; line-height: 28px; color: var(--muted);
+}
+.s8-kicker {
+  margin-top: 50px; margin-bottom: 24px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--soft);
+}
+.s8-list {
+  display: flex; flex-direction: column; justify-content: space-between; flex: 1;
+  padding-bottom: 12px;
+}
+.s8-row {
+  display: grid; grid-template-columns: 1fr 270px; gap: 36px; align-items: baseline;
+}
+.s8-row h3 {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 29px; line-height: 36px; color: var(--black);
+}
+.s8-row p {
+  margin-top: 5px; font-size: 16px; line-height: 23px; color: var(--muted);
+}
+.s8-stat { text-align: right; }
+.s8-stat b {
+  display: block; font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 29px; line-height: 36px; color: var(--brand); white-space: nowrap;
+}
+.s8-stat span {
+  display: block; margin-top: 5px; font-size: 15px; line-height: 22px; color: var(--muted);
+  white-space: nowrap;
+}
+
+.s8-right {
+  position: absolute; left: 1356px; right: 124px; top: 96px; bottom: 88px; z-index: 4;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.s8-rkicker {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .64); margin-bottom: 34px;
+}
+.s8-ind-list {
+  display: flex; flex-direction: column; gap: 46px;
+}
+.s8-ind h3 {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 32px; line-height: 38px; color: var(--white);
+}
+.s8-ind-val {
+  margin-top: 8px; font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 28px; line-height: 34px; color: var(--tint);
+}
+.s8-ind p {
+  margin-top: 8px; font-size: 16px; line-height: 25px; color: rgba(255, 255, 255, .78);
+}
+.s8-bench-kicker {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .64); margin-bottom: 14px;
+}
+.s8-bench b {
+  display: block; font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 62px; line-height: 68px; color: var(--white); letter-spacing: -1px;
+}
+.s8-bench p {
+  margin-top: 10px; font-size: 17px; line-height: 26px; color: rgba(255, 255, 255, .82);
+}
+
+/* ================= СЛАЙД 9: СРАВНИТЕЛЬНАЯ ТАБЛИЦА И ВЫВОДЫ ПР2 ================= */
+.s9 {
+  background: var(--white);
+}
+.s9-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s9-top {
+  position: absolute; left: 124px; right: 124px; top: 96px; z-index: 4;
+}
+.s9-title-row {
+  margin-top: 52px; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px;
+}
+.s9-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 60px; line-height: 68px; letter-spacing: -1.1px;
+  color: var(--black); text-transform: uppercase; white-space: nowrap;
+}
+.s9-title em { font-style: normal; color: var(--brand); }
+.s9-legend {
+  display: flex; align-items: center; gap: 28px; padding-bottom: 10px;
+  font-size: 15px; font-weight: 500; color: var(--muted); white-space: nowrap;
+}
+.s9-leg-item {
+  display: flex; align-items: center; gap: 9px;
+}
+.s9-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%; flex: none;
+  font-size: 15px; font-weight: 700; line-height: 1;
+}
+.s9-mark.yes {
+  background: var(--brand); color: var(--white);
+}
+.s9-mark.mid {
+  border: 2px solid var(--brand); color: var(--brand); font-size: 14px;
+}
+.s9-mark.no {
+  color: rgba(0, 0, 0, .28); font-size: 18px;
+}
+
+.s9-table {
+  margin-top: 20px; display: flex; flex-direction: column; gap: 2px;
+}
+.s9-tr {
+  display: grid; grid-template-columns: 448px repeat(8, 1fr); align-items: center;
+  height: 44px; padding: 0 20px; border-radius: 12px;
+}
+.s9-tr.alt {
+  background: var(--tint);
+}
+.s9-tr.head {
+  height: 46px; padding: 0 20px; margin-bottom: 4px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.03em; color: var(--muted);
+}
+.s9-tr.head span:not(:first-child) {
+  text-align: center; white-space: nowrap;
+}
+.s9-tr.head span.surf-col {
+  color: var(--brand);
+}
+.s9-tr.total {
+  height: 54px; margin-top: 10px;
+}
+.s9-label {
+  font-size: 16px; font-weight: 500; color: var(--black); white-space: nowrap;
+}
+.s9-tr.total .s9-label {
+  font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--soft);
+}
+.s9-cell {
+  display: flex; align-items: center; justify-content: center;
+}
+.s9-sum {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 28px; line-height: 32px; color: var(--black);
+}
+.s9-sum.surf-col {
+  color: var(--brand);
+}
+
+.s9-foot {
+  position: absolute; left: 124px; right: 124px; top: 928px; bottom: 32px; z-index: 4;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px; align-content: center;
+}
+.s9-out h3 {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 24px; line-height: 30px; color: var(--white);
+}
+.s9-out p {
+  margin-top: 9px; font-size: 15.5px; line-height: 23px;
+  color: rgba(255, 255, 255, .80);
+}
+
+/* ================= СЛАЙД 10: АРХИТЕКТУРА САЙТА (ПР3) — левая волна + 3 уровня воронки ================= */
+.s10 {
+  background: var(--white);
+}
+.s10-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s10-left {
+  position: absolute; left: 124px; top: 96px; bottom: 96px; width: 492px; z-index: 4;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.s10-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 58px; line-height: 70px; letter-spacing: -1px;
+  color: var(--white); text-transform: uppercase;
+}
+.s10-title em { font-style: normal; color: var(--tint); }
+.s10-sub {
+  margin-top: 20px; font-size: 19px; line-height: 29px;
+  color: rgba(255, 255, 255, .82); max-width: 440px;
+}
+.s10-stats {
+  display: flex; gap: 56px;
+}
+.s10-stat b {
+  display: block; font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 54px; line-height: 58px; color: var(--white);
+}
+.s10-stat span {
+  display: block; margin-top: 6px; font-size: 15px; line-height: 21px;
+  color: rgba(255, 255, 255, .74);
+}
+
+.s10-right {
+  position: absolute; left: 816px; right: 124px; top: 96px; bottom: 96px; z-index: 4;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.s10-tiers {
+  display: flex; flex-direction: column; gap: 30px;
+}
+.s10-tier {
+  background: var(--tint); border-radius: 22px; padding: 38px 42px 40px;
+}
+.s10-tier-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+  margin-bottom: 22px;
+}
+.s10-tier-right {
+  display: flex; align-items: baseline; gap: 18px;
+}
+.s10-tier-lvl {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--brand); white-space: nowrap;
+}
+.s10-tier-head h3 {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 30px; line-height: 36px; color: var(--black);
+}
+.s10-tier-range {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 22px; line-height: 28px; color: var(--brand); white-space: nowrap;
+}
+.s10-items {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 44px;
+}
+.s10-item {
+  display: flex; align-items: baseline; gap: 12px;
+  font-size: 17px; line-height: 25px; color: var(--black);
+}
+.s10-item b {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 17px; color: var(--brand); flex: none; width: 24px;
+}
+.s10-note {
+  font-size: 17px; line-height: 26px; color: var(--muted); max-width: 900px;
+}
+.s10-note strong {
+  color: var(--black); font-weight: 700;
+}
+
+/* ================= СЛАЙД 11: СХЕМА ИА (ПР3) — 3-уровневое векторное дерево ================= */
+.s11 {
+  background: var(--white);
+}
+.s11-tree {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; z-index: 1;
+}
+.s11-head {
+  position: absolute; left: 84px; right: 84px; top: 44px; z-index: 4;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 48px;
+}
+.s11-head-left {
+  display: flex; flex-direction: column; gap: 40px;
+}
+.s11-brand {
+  display: flex; align-items: center; gap: 12px;
+}
+.s11-brand img { width: 32px; height: 32px; display: block; }
+.s11-brand span {
+  font-size: 20px; font-weight: 700; letter-spacing: -0.3px; color: var(--white);
+}
+.s11-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 48px; line-height: 54px; letter-spacing: -0.9px;
+  color: var(--white); text-transform: uppercase; white-space: nowrap;
+}
+.s11-sub {
+  font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, .82);
+  text-align: right; padding-bottom: 6px; white-space: nowrap;
+}
+
+/* ================= СЛАЙД 12: СЕТКИ ПР4/ПР5, ГЕШТАЛЬТ И ПРАВКИ ПОД ПР6 ================= */
+.s12 {
+  background: var(--white);
+}
+.s12-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s12-top {
+  position: absolute; left: 124px; right: 124px; top: 96px; z-index: 4;
+}
+.s12-title-row {
+  margin-top: 52px; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px;
+}
+.s12-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 60px; line-height: 68px; letter-spacing: -1.1px;
+  color: var(--black); text-transform: uppercase; white-space: nowrap;
+}
+.s12-title em { font-style: normal; color: var(--brand); }
+.s12-sub {
+  font-size: 18px; line-height: 26px; color: var(--muted);
+  text-align: right; padding-bottom: 8px; white-space: nowrap;
+}
+.s12-cards {
+  margin-top: 34px; display: grid; grid-template-columns: 1.32fr 1fr; gap: 40px;
+}
+.s12-card {
+  background: var(--tint); border-radius: 24px; padding: 30px 36px 28px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+}
+.s12-card-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+}
+.s12-card-head h3 {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 30px; line-height: 36px; color: var(--black);
+}
+.s12-card-head span {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--brand); white-space: nowrap;
+}
+.s12-grid-viz {
+  width: 100%; height: 156px; display: block;
+}
+.s12-specs {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+}
+.s12-spec b {
+  display: block; font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 24px; line-height: 28px; color: var(--black); white-space: nowrap;
+}
+.s12-spec span {
+  display: block; margin-top: 4px; font-size: 14px; line-height: 19px; color: var(--muted);
+}
+
+.s12-bot {
+  position: absolute; left: 124px; right: 124px; top: 824px; bottom: 32px; z-index: 4;
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 96px; align-content: center;
+}
+.s12-bkicker {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .64); margin-bottom: 22px;
+}
+.s12-gestalt {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 22px 44px;
+}
+.s12-g h4 {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 23px; line-height: 28px; color: var(--white);
+}
+.s12-g p {
+  margin-top: 5px; font-size: 15px; line-height: 22px; color: rgba(255, 255, 255, .78);
+}
+.s12-fixes {
+  display: flex; flex-direction: column; gap: 15px;
+}
+.s12-fix {
+  display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: baseline;
+  font-size: 16.5px; line-height: 24px; color: rgba(255, 255, 255, .88);
+}
+.s12-fix b {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 20px; color: var(--tint);
+}
+
+/* ================= СЛАЙД 13: ВАЙРФРЕЙМ ДЕСКТОПА (ПР4), ЧАСТЬ 1 ================= */
+.s13 {
+  background: var(--white);
+}
+.s13-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s13-body {
+  position: absolute; left: 84px; right: 84px; top: 274px; bottom: 36px; z-index: 4;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+}
+.s13-row-top {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+}
+.s13-row-bot {
+  display: grid; grid-template-columns: 640px 640px 1fr; gap: 32px; align-items: start;
+}
+.s13-shot {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.s13-frame {
+  border-radius: 16px; overflow: hidden;
+  border: 2px solid rgba(93, 72, 58, .18);
+  background: var(--white);
+  aspect-ratio: 16 / 9;
+}
+.s13-frame img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.s13-cap {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+}
+.s13-cap b {
+  font-size: 15px; line-height: 20px; font-weight: 700; color: var(--black);
+}
+.s13-cap span {
+  font-size: 13px; line-height: 18px; font-weight: 600; color: var(--soft); white-space: nowrap;
+}
+.s13-note-card {
+  background: var(--tint); border-radius: 18px; padding: 30px 32px;
+  height: 360px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.s13-note-kicker {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--brand); margin-bottom: 10px;
+}
+.s13-note-card h3 {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 26px; line-height: 32px; color: var(--black);
+}
+.s13-points {
+  display: flex; flex-direction: column; gap: 16px;
+}
+.s13-pt {
+  display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: baseline;
+  font-size: 15px; line-height: 22px; color: var(--muted);
+}
+.s13-pt b {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 17px; color: var(--brand);
+}
+
+/* ================= СЛАЙД 14: ВАЙРФРЕЙМ ДЕСКТОПА (ПР4), ЧАСТЬ 2 ================= */
+.s14-row-bot {
+  display: grid; grid-template-columns: 532px 532px 302px 302px; gap: 28px; align-items: start;
+}
+.s14-frame-sq {
+  border-radius: 16px; overflow: hidden;
+  border: 2px solid rgba(93, 72, 58, .18);
+  background: var(--white);
+  height: 299px;
+}
+.s14-frame-sq img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block;
+}
+.s14-frame-top {
+  background: var(--tint);
+}
+.s14-frame-top img {
+  object-fit: cover; object-position: center center;
+}
+
+/* ================= СЛАЙД 15: МОБИЛЬНЫЙ ВАЙРФРЕЙМ (ПР5, 390 px, синхрон с ПР6) ================= */
+.s15 {
+  background: var(--white);
+}
+.s15-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s15-row {
+  position: absolute; left: 84px; right: 84px; top: 288px; z-index: 4;
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 20px;
+}
+.s15-phone {
+  display: flex; flex-direction: column; gap: 12px; align-items: stretch;
+}
+.s15-screen {
+  aspect-ratio: 390 / 844;
+  border-radius: 22px; overflow: hidden;
+  border: 0;
+  box-shadow: 0 0 0 2px rgba(93, 72, 58, .22);
+  background: transparent;
+}
+.s15-screen img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+}
+.s15-cap {
+  text-align: center;
+}
+.s15-cap b {
+  display: block; font-size: 13.5px; line-height: 18px; font-weight: 700; color: var(--black);
+}
+.s15-cap span {
+  display: block; margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--soft);
+}
+.s15-foot {
+  position: absolute; left: 84px; right: 84px; top: 910px; bottom: 38px; z-index: 4;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px; align-content: center;
+}
+.s15-out h3 {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 22px; line-height: 28px; color: var(--white);
+}
+.s15-out p {
+  margin-top: 7px; font-size: 15px; line-height: 22px; color: rgba(255, 255, 255, .80);
+}
+
+/* ================= СЛАЙД 16: ДИЗАЙН-СИСТЕМА ПР6 ================= */
+.s16 {
+  background: var(--white);
+}
+.s16-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s16-top {
+  position: absolute; left: 124px; right: 124px; top: 96px; z-index: 4;
+}
+.s16-title-row {
+  margin-top: 52px; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px;
+}
+.s16-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 62px; line-height: 70px; letter-spacing: -1.2px;
+  color: var(--black); text-transform: uppercase; white-space: nowrap;
+}
+.s16-title em { font-style: normal; color: var(--brand); }
+.s16-sub {
+  font-size: 18px; line-height: 26px; color: var(--muted);
+  text-align: right; padding-bottom: 8px; white-space: nowrap;
+}
+.s16-swatches {
+  margin-top: 38px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px;
+}
+.s16-swatch {
+  height: 236px; border-radius: 26px; padding: 28px 30px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.s16-swatch.brand { background: var(--brand); color: var(--white); }
+.s16-swatch.tint { background: var(--tint); color: var(--black); }
+.s16-swatch.white { background: var(--white); color: var(--black); border: 2px solid rgba(93, 72, 58, .22); }
+.s16-swatch.black { background: var(--black); color: var(--white); }
+.s16-hex {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 36px; line-height: 42px; letter-spacing: -0.6px;
+}
+.s16-sw-name {
+  font-size: 17px; font-weight: 700; line-height: 22px;
+}
+.s16-sw-role {
+  margin-top: 5px; font-size: 14.5px; line-height: 20px; opacity: .76;
+}
+
+.s16-bot {
+  position: absolute; left: 124px; right: 124px; top: 742px; bottom: 34px; z-index: 4;
+  display: grid; grid-template-columns: 1.24fr 1fr; gap: 96px; align-content: center;
+}
+.s16-bkicker {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .64); margin-bottom: 24px;
+}
+.s16-fonts {
+  display: flex; flex-direction: column; gap: 28px;
+}
+.s16-font-row {
+  display: grid; grid-template-columns: 170px 1fr; gap: 30px; align-items: center;
+}
+.s16-aa-serif {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 92px; line-height: 92px; color: var(--white);
+}
+.s16-aa-sans {
+  font-family: 'Manrope', sans-serif; font-weight: 700;
+  font-size: 86px; line-height: 86px; color: var(--tint); letter-spacing: -2px;
+}
+.s16-font-info b {
+  display: block; font-size: 24px; line-height: 30px; font-weight: 700; color: var(--white);
+}
+.s16-font-info p {
+  margin-top: 6px; font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, .78);
+}
+
+.s16-ui-btns {
+  display: flex; align-items: center; gap: 20px; margin-bottom: 34px;
+}
+.s16-btn-fill {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 54px; padding: 0 32px; border-radius: 999px;
+  background: var(--white); color: var(--brand);
+  font-size: 16px; font-weight: 700; white-space: nowrap;
+}
+.s16-btn-out {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 54px; padding: 0 32px; border-radius: 999px;
+  border: 2px solid var(--white); color: var(--white);
+  font-size: 16px; font-weight: 700; white-space: nowrap;
+}
+.s16-tokens {
+  display: flex; flex-direction: column; gap: 18px;
+}
+.s16-tok {
+  display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: baseline;
+}
+.s16-tok b {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 28px; line-height: 32px; color: var(--white); white-space: nowrap;
+}
+.s16-tok span {
+  font-size: 16px; line-height: 23px; color: rgba(255, 255, 255, .80);
+}
+
+/* ================= СЛАЙД 17: ЕДИНАЯ ФОТОСИСТЕМА (23 кадра ПР6) ================= */
+.s17 {
+  background: var(--white);
+}
+.s17-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s17-grid {
+  position: absolute; left: 84px; right: 84px; top: 272px; bottom: 36px; z-index: 4;
+  display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr);
+  gap: 14px;
+}
+.s17-tile {
+  border-radius: 14px; overflow: hidden;
+  background: var(--tint);
+}
+.s17-tile img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block;
+  filter: brightness(.96) contrast(1.03) saturate(.96) sepia(.05);
+}
+.s17-tile.portrait img {
+  object-position: center 18%;
+}
+.s17-tile.spec {
+  background: var(--brand); color: var(--white); padding: 20px 22px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.s17-spec-k {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .64);
+}
+.s17-spec-num {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 38px; line-height: 40px; color: var(--white);
+}
+.s17-spec-vals {
+  font-size: 13px; line-height: 19px; color: rgba(255, 255, 255, .82);
+}
+
+/* ================= СЛАЙДЫ 18–19: ФИНАЛЬНЫЙ ДЕСКТОП ПР6 (2×2 + карточка вывода) ================= */
+.s-fin {
+  background: var(--white);
+}
+.s-fin-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s-fin-body {
+  position: absolute; left: 84px; right: 84px; top: 272px; bottom: 36px; z-index: 4;
+  display: grid; grid-template-columns: 1304px 1fr; gap: 40px; align-items: stretch;
+}
+.s-fin-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px 32px;
+}
+.s-fin-shot {
+  display: flex; flex-direction: column; gap: 9px;
+}
+.s-fin-frame {
+  border-radius: 16px; overflow: hidden;
+  border: 2px solid rgba(93, 72, 58, .18);
+  background: var(--white);
+  aspect-ratio: 16 / 9;
+}
+.s-fin-frame img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+}
+.s-fin-note {
+  background: var(--tint); border-radius: 22px; padding: 36px 34px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.s-fin-note h3 {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 30px; line-height: 36px; color: var(--black);
+}
+.s-fin-pts {
+  display: flex; flex-direction: column; gap: 26px; margin: auto 0; padding: 24px 0;
+}
+.s-fin-pt {
+  display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: baseline;
+  font-size: 16px; line-height: 24px; color: var(--muted);
+}
+.s-fin-pt b {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 19px; color: var(--brand);
+}
+.s-fin-foot {
+  font-size: 14px; line-height: 20px; font-weight: 600; color: var(--soft);
+}
+
+/* ================= СЛАЙД 22: ИТОГИ ПРОЕКТА ================= */
+.s22 {
+  background: var(--white);
+}
+.s22-wave {
+  position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 1;
+}
+.s22-left {
+  position: absolute; left: 124px; top: 96px; bottom: 96px; width: 920px; z-index: 4;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 112px;
+}
+.s22-title {
+  font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 80px; line-height: 90px; letter-spacing: -1.6px;
+  color: var(--black); text-transform: uppercase;
+}
+.s22-title em { font-style: normal; color: var(--brand); }
+.s22-sub {
+  margin-top: 18px; font-size: 24px; line-height: 34px; font-weight: 600;
+  color: rgba(0, 0, 0, .78); max-width: 680px;
+}
+.s22-kpis {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 38px 64px;
+  max-width: 720px; margin-top: 8px;
+}
+.s22-kpi b {
+  display: block; font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 54px; line-height: 60px; color: var(--brand); letter-spacing: -1px;
+}
+.s22-kpi span {
+  display: block; margin-top: 6px; font-size: 17px; line-height: 24px; color: var(--muted);
+}
+.s22-author small {
+  display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--brand); margin-bottom: 8px;
+}
+.s22-author b {
+  display: block; font-size: 20px; line-height: 26px; font-weight: 700; color: var(--black);
+}
+.s22-author span {
+  display: block; margin-top: 4px; font-size: 16px; line-height: 22px; color: var(--muted);
+}
+
+.s22-right {
+  position: absolute; left: 1272px; right: 124px; top: 96px; bottom: 96px; z-index: 4;
+  display: flex; flex-direction: column; justify-content: center; gap: 46px;
+}
+.s22-rkicker {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .64); margin-bottom: 4px;
+}
+.s22-stage b {
+  display: block; font-family: 'Prata', Georgia, serif; font-weight: 400;
+  font-size: 32px; line-height: 38px; color: var(--white);
+}
+.s22-stage p {
+  margin-top: 8px; font-size: 17px; line-height: 25px; color: rgba(255, 255, 255, .82);
+}
+
+/* ================= ПЕЧАТЬ В PDF ================= */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body, body.present-mode { background: none !important; padding: 0 !important; margin: 0 !important; display: block !important; width: auto !important; height: auto !important; overflow: visible !important; }
+  .ppt-bar { display: none !important; }
+  .deck, body.present-mode .deck { width: 1920px !important; height: auto !important; gap: 0 !important; zoom: 1 !important; transform: none !important; position: static !important; }
+  .slide, body.present-mode .slide { display: grid !important; position: relative !important; box-shadow: none !important; break-after: page; page-break-after: always; }
+  .slide.s1, body.present-mode .slide.s1,
+  .slide.s2, body.present-mode .slide.s2,
+  .slide.s3, body.present-mode .slide.s3,
+  .slide.s4, body.present-mode .slide.s4,
+  .slide.s22, body.present-mode .slide.s22 { display: block !important; }
+  .slide.s21, body.present-mode .slide.s21 { display: block !important; }
+  .slide.s20, body.present-mode .slide.s20 { display: block !important; }
+  .slide.s19, body.present-mode .slide.s19 { display: block !important; }
+  .slide.s18, body.present-mode .slide.s18 { display: block !important; }
+  .slide.s17, body.present-mode .slide.s17 { display: block !important; }
+  .slide.s16, body.present-mode .slide.s16 { display: block !important; }
+  .slide.s15, body.present-mode .slide.s15 { display: block !important; }
+  .slide.s14, body.present-mode .slide.s14 { display: block !important; }
+  .slide.s13, body.present-mode .slide.s13 { display: block !important; }
+  .slide.s12, body.present-mode .slide.s12 { display: block !important; }
+  .slide.s11, body.present-mode .slide.s11 { display: block !important; }
+  .slide.s10, body.present-mode .slide.s10 { display: block !important; }
+  .slide.s9, body.present-mode .slide.s9 { display: block !important; }
+  .slide.s8, body.present-mode .slide.s8 { display: block !important; }
+  .slide.s7, body.present-mode .slide.s7 { display: block !important; }
+  .slide.s-pers, body.present-mode .slide.s-pers { display: block !important; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .s1-photo-wrap { box-shadow: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.print, .print body { background: none !important; padding: 0 !important; margin: 0 !important; display: block !important; width: auto !important; height: auto !important; overflow: visible !important; }
+.print .ppt-bar { display: none !important; }
+.print .deck { width: 1920px !important; height: auto !important; gap: 0 !important; zoom: 1 !important; transform: none !important; position: static !important; }
+.print .slide { display: grid !important; position: relative !important; box-shadow: none !important; break-after: page; page-break-after: always; }
+.print .slide.s1,
+.print .slide.s2,
+.print .slide.s3,
+.print .slide.s4,
+.print .slide.s22 { display: block !important; }
+.print .slide.s21 { display: block !important; }
+.print .slide.s20 { display: block !important; }
+.print .slide.s19 { display: block !important; }
+.print .slide.s18 { display: block !important; }
+.print .slide.s17 { display: block !important; }
+.print .slide.s16 { display: block !important; }
+.print .slide.s15 { display: block !important; }
+.print .slide.s14 { display: block !important; }
+.print .slide.s13 { display: block !important; }
+.print .slide.s12 { display: block !important; }
+.print .slide.s11 { display: block !important; }
+.print .slide.s10 { display: block !important; }
+.print .slide.s9 { display: block !important; }
+.print .slide.s8 { display: block !important; }
+.print .slide.s7 { display: block !important; }
+.print .slide.s-pers { display: block !important; }
+.print .slide:last-child { break-after: auto; page-break-after: auto; }
+.print .s1-photo-wrap { box-shadow: none; }
+</style>
+</head>
+<body class="present-mode">
+
+<div class="ppt-bar" id="pptBar">
+  <button class="ppt-btn" id="btnPrev" title="Предыдущий слайд (←)">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <span class="ppt-count" id="pptCount">1 / 4</span>
+  <button class="ppt-btn" id="btnNext" title="Следующий слайд (→ или Пробел)">
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <span class="ppt-sep"></span>
+  <button class="ppt-btn" id="btnMode" title="Все слайды лентой / Режим показа (G)">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+  </button>
+  <button class="ppt-btn" id="btnFs" title="Во весь экран (F)">
+    <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+  </button>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- ===================== СЛАЙД 1: ТИТУЛЬНЫЙ ЛИСТ ===================== -->
+<section class="slide s1" id="sl1">
+  <!-- Перетекание волн 1-в-1 с референсом в наших 4 цветах (#5D483A, #F4EFEA, #FFFFFF, #000000) -->
+  <svg class="s1-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Мягкий фон левой части: #F4EFEA -> #FFFFFF -->
+      <linearGradient id="bgTone" x1="0" y1="0" x2="1150" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA"/>
+        <stop offset="68%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <!-- Светлый акцентный слой перетекания (чистый кофейный #5D483A с мягким светом #F4EFEA) -->
+      <linearGradient id="waveLight" x1="1150" y1="0" x2="1620" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.78"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.92"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <!-- Глубокий основной слой перетекания (#5D483A + плавный градиент к тёмному эспрессо без резких границ) -->
+      <linearGradient id="waveShade" x1="1060" y1="220" x2="1920" y2="960" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.46"/>
+        <stop offset="48%" stop-color="#000000" stop-opacity="0.38"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <radialGradient id="cornerGlow" cx="1740" cy="860" r="460" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA" stop-opacity="0.14"/>
+        <stop offset="55%" stop-color="#F4EFEA" stop-opacity="0.06"/>
+        <stop offset="100%" stop-color="#F4EFEA" stop-opacity="0.00"/>
+      </radialGradient>
+      <clipPath id="deepClip">
+        <path d="M 1796 0
+                 C 1720 106, 1656 188, 1590 228
+                 C 1522 270, 1468 256, 1386 218
+                 C 1320 188, 1236 182, 1156 214
+                 C 1030 264, 962 392, 976 530
+                 C 990 668, 1094 776, 1238 796
+                 C 1348 812, 1446 774, 1516 792
+                 C 1596 812, 1612 894, 1544 958
+                 C 1492 1006, 1432 1036, 1420 1080
+                 L 1920 1080 L 1920 0 Z"/>
+      </clipPath>
+    </defs>
+
+    <!-- Базовый фон слайда -->
+    <rect width="1920" height="1080" fill="url(#bgTone)"/>
+
+    <!-- Слой 1: Светлая перетекающая волна (верхний гребень + нижняя S-петля) -->
+    <path d="M 1220 0
+             C 1295 20, 1365 82, 1388 152
+             C 1340 132, 1272 132, 1200 154
+             C 1038 202, 956 350, 964 514
+             C 972 674, 1084 786, 1218 846
+             C 1294 880, 1344 926, 1310 976
+             C 1284 1014, 1272 1044, 1304 1080
+             L 1920 1080 L 1920 0 Z"
+          fill="url(#waveLight)"/>
+
+    <!-- Слой 2: Глубокая основная волна (плавное перетекание от тёмного эспрессо к светлому кофейному без обрывов) -->
+    <g clip-path="url(#deepClip)">
+      <rect width="1920" height="1080" fill="#5D483A"/>
+      <rect width="1920" height="1080" fill="url(#waveShade)"/>
+      <circle cx="1740" cy="860" r="460" fill="url(#cornerGlow)"/>
+    </g>
+  </svg>
+
+  <!-- Круглое фото Surf Coffee® (чашка кофе целиком по центру круга) -->
+  <div class="s1-photo-wrap">
+    <img src="assets/pres/cover-coffee.jpg" alt="Кофе Surf Coffee®">
+  </div>
+
+  <!-- Левая контентная колонка -->
+  <div class="s1-content">
+    <div class="s1-brand">
+      <img src="assets/logo-brand.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <div class="s1-main">
+      <h1 class="s1-title">Редизайн<em>Surf Coffee®</em></h1>
+      <p class="s1-desc">Полный цикл проектирования десктопной и мобильной версий страницы: исследование аудитории и конкурентов, информационная архитектура, вайрфреймы и финальный дизайн.</p>
+    </div>
+
+    <div class="s1-author">
+      <div class="s1-author-kicker">Выполнил</div>
+      <div class="s1-author-name">Парфенов Владимир Олегович</div>
+      <div class="s1-author-meta">РТУ МИРЭА, группа ЭФБО-09-24, практическая работа № 6</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 2: О ПРОЕКТЕ (в системе и масштабе Слайда 1) ===================== -->
+<section class="slide s2" id="sl2">
+  <!-- Плавное двухслойное перетекание волн (продолжение пластического языка Слайда 1, строго 4 цвета) -->
+  <svg class="s2-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s2BgTone" x1="0" y1="0" x2="1120" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA"/>
+        <stop offset="68%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s2WaveLight" x1="900" y1="0" x2="1460" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="48%" stop-color="#5D483A" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.70"/>
+      </linearGradient>
+      <!-- Гладкая диагональная глубина вдоль самой волны (без пятна в углу) -->
+      <linearGradient id="s2WaveShade" x1="900" y1="220" x2="1920" y2="860" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.46"/>
+        <stop offset="52%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <clipPath id="s2DeepClip">
+        <path d="M 1680 0
+                 C 1592 92, 1506 160, 1412 162
+                 C 1316 164, 1230 116, 1138 148
+                 C 1018 190, 948 318, 922 470
+                 C 898 612, 932 690, 1016 704
+                 C 1106 718, 1146 766, 1118 852
+                 C 1086 950, 1160 1020, 1296 1080
+                 L 1920 1080 L 1920 0 Z"/>
+      </clipPath>
+    </defs>
+
+    <!-- Базовый фон слайда (1-в-1 со Слайдом 1) -->
+    <rect width="1920" height="1080" fill="url(#s2BgTone)"/>
+
+    <!-- Слой 1: Скульптурная светло-кофейная волна с верхним гребнем и выразительным S-выступом внизу -->
+    <path d="M 1218 0
+             C 1286 24, 1344 76, 1364 138
+             C 1300 94, 1200 96, 1106 138
+             C 964 202, 882 346, 876 516
+             C 870 676, 940 762, 1022 818
+             C 1074 854, 1068 906, 1024 958
+             C 982 1008, 1012 1054, 1094 1080
+             L 1920 1080 L 1920 0 Z"
+          fill="url(#s2WaveLight)"/>
+
+    <!-- Слой 2: Глубокая основная волна с плавной диагональной глубиной (без грязных наложений) -->
+    <g clip-path="url(#s2DeepClip)">
+      <rect width="1920" height="1080" fill="#5D483A"/>
+      <rect width="1920" height="1080" fill="url(#s2WaveShade)"/>
+      <!-- Плавная S-кривая 2px строго под форму края глубокой волны (остановка за 8px до контура) -->
+      <path d="M 1126.5 321.3 C 1095.7 372.5, 1078.4 430.5, 1073.4 492.0"
+            stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2" fill="none"/>
+      <path d="M 1087.5 585.4 C 1128.1 641.2, 1237.2 663.2, 1273.4 763.2"
+            stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2" fill="none"/>
+    </g>
+  </svg>
+
+  <!-- Левая контентная колонка (точные отступы, логотип и размеры шрифтов Слайда 1) -->
+  <div class="s2-content">
+    <div class="s1-brand">
+      <img src="assets/logo-brand.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <div class="s2-main">
+      <h2 class="s2-title">О проекте<em>Цель и итог</em></h2>
+      <div class="s2-sub">Лендинг франшизы «SURF COFFEE®»</div>
+      <p class="s2-desc">Страница surfcoffee.ru/open относится к типу «лендинг услуги»: бренд продаёт открытие собственной кофейни с полным сопровождением от поиска локации до запуска.</p>
+    </div>
+  </div>
+
+  <!-- Три ключевых тезиса по дуге внутри кофейной волны -->
+  <div class="s2-node s2-node-1">
+    <div class="s2-badge">01</div>
+    <div class="s2-node-body">
+      <h3>Тема проекта</h3>
+      <p>Редизайн страницы франшизы с переходом от витрины к аргументам для инвестора.</p>
+    </div>
+  </div>
+
+  <div class="s2-node s2-node-2">
+    <div class="s2-badge">02</div>
+    <div class="s2-node-body">
+      <h3>Цель редизайна</h3>
+      <p>За один просмотр доказать выгоду и надёжность франшизы и привести к&nbsp;заявке.</p>
+    </div>
+  </div>
+
+  <div class="s2-node s2-node-3">
+    <div class="s2-badge">03</div>
+    <div class="s2-node-body">
+      <h3>Итог работы</h3>
+      <p>Десктоп (1920 px) и мобильная версия (390 px): ровно 4 цвета, обводки 2 px и 23 кадра в едином тоне.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 3: ЦИФРЫ ФРАНШИЗЫ (Выпуклая волна + метрики как на сайте) ===================== -->
+<section class="slide s3" id="sl3">
+  <!-- Плавная двухслойная волна, выпукло обнимающая круглое фото справа -->
+  <svg class="s3-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s3BgTone" x1="0" y1="0" x2="1120" y2="540" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA"/>
+        <stop offset="68%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s3WaveLight" x1="0" y1="440" x2="1920" y2="280" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="60%" stop-color="#5D483A" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.74"/>
+      </linearGradient>
+      <linearGradient id="s3WaveShade" x1="0" y1="536" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+        <stop offset="56%" stop-color="#000000" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <clipPath id="s3DeepClip">
+        <!-- Мягкая живая асимметрия вместо циркульной дуги: чуть опущена для дополнительного воздуха под заголовком -->
+        <path d="M 0 562
+                 C 240 552, 460 578, 690 574
+                 C 890 570, 1020 562, 1118 502
+                 C 1200 452, 1218 370, 1288 306
+                 C 1380 224, 1528 208, 1650 250
+                 C 1768 290, 1810 388, 1858 464
+                 C 1882 502, 1900 524, 1920 538
+                 L 1920 1080 L 0 1080 Z"/>
+      </clipPath>
+    </defs>
+
+    <!-- Базовый фон слайда (1-в-1 со Слайдами 1–2) -->
+    <rect width="1920" height="1080" fill="url(#s3BgTone)"/>
+
+    <!-- Слой 1: Светло-кофейный кант с лёгкой смещённой толщиной -->
+    <path d="M 0 532
+             C 220 510, 430 540, 670 530
+             C 850 522, 996 522, 1088 450
+             C 1168 388, 1192 320, 1268 260
+             C 1368 182, 1520 160, 1664 198
+             C 1796 232, 1838 326, 1878 410
+             C 1894 442, 1908 458, 1920 470
+             L 1920 1080 L 0 1080 Z"
+          fill="url(#s3WaveLight)"/>
+
+    <!-- Слой 2: Глубокий кофейный блок с плавным перетеканием тона -->
+    <g clip-path="url(#s3DeepClip)">
+      <rect width="1920" height="1080" fill="#5D483A"/>
+      <rect width="1920" height="1080" fill="url(#s3WaveShade)"/>
+    </g>
+  </svg>
+
+  <!-- Верхняя зона с увеличенным отступом от логотипа и воздухом для заголовка -->
+  <div class="s3-top">
+    <div class="s1-brand">
+      <img src="assets/logo-brand.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <div class="s3-hero">
+      <h2 class="s3-title">Цифры <em>франшизы</em></h2>
+      <p class="s3-sub">Более 300 действующих спотов и 2000 сотрудников по всей России</p>
+    </div>
+  </div>
+
+  <!-- Круглое фото обжарки, выпукло выступающее из тёмного блока -->
+  <div class="s3-photo-wrap">
+    <img src="assets/eco-1.jpg" alt="Обжарка кофе Surf Coffee®">
+  </div>
+
+  <!-- Перечисления в точном стиле сайта (единый цвет, без выделений и кружков) -->
+  <div class="s3-nums">
+    <div class="s3-num-item">
+      <b>от 9 млн ₽</b>
+      <span>инвестиции</span>
+    </div>
+    <div class="s3-num-item">
+      <b>0 ₽</b>
+      <span>паушальный взнос</span>
+    </div>
+    <div class="s3-num-item">
+      <b>от 18 мес.</b>
+      <span>окупаемость</span>
+    </div>
+    <div class="s3-num-item">
+      <b>≈ 20 %</b>
+      <span>рентабельность</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 4: АУДИТ САЙТА (Волна слева + разбор /open) ===================== -->
+<section class="slide s4" id="sl4">
+  <!-- Плавная двухслойная кофейная волна слева (свежая зеркальная композиция к Слайдам 1–3) -->
+  <svg class="s4-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s4BgTone" x1="1920" y1="0" x2="960" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA"/>
+        <stop offset="68%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s4WaveLight" x1="1060" y1="0" x2="960" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="52%" stop-color="#5D483A" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s4WaveShade" x1="0" y1="160" x2="1040" y2="960" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+        <stop offset="56%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.46"/>
+      </linearGradient>
+      <clipPath id="s4DeepClip">
+        <path d="M 0 0 L 1036 0
+                 C 1012 190, 962 340, 976 520
+                 C 992 710, 1022 868, 956 1080
+                 L 0 1080 Z"/>
+      </clipPath>
+    </defs>
+
+    <!-- Базовый светлый фон правой части -->
+    <rect width="1920" height="1080" fill="url(#s4BgTone)"/>
+
+    <!-- Слой 1: Светло-кофейный кант с лёгкой живой асимметрией -->
+    <path d="M 0 0 L 1072 0
+             C 1068 206, 998 358, 1022 548
+             C 1044 720, 1054 888, 1002 1080
+             L 0 1080 Z"
+          fill="url(#s4WaveLight)"/>
+
+    <!-- Слой 2: Глубокая левая кофейная волна с ровным диагональным тоном -->
+    <g clip-path="url(#s4DeepClip)">
+      <rect width="1120" height="1080" fill="#5D483A"/>
+      <rect width="1120" height="1080" fill="url(#s4WaveShade)"/>
+    </g>
+  </svg>
+
+  <!-- Левая тёмная зона: логотип, реальный скриншот /open (16:10) и сильные стороны -->
+  <div class="s4-left">
+    <div class="s4-brand">
+      <img src="assets/logo.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <div class="s4-screen">
+      <img src="assets/pres/old-open.jpg" alt="Первый экран действующего лендинга Surf Coffee®">
+    </div>
+
+    <div class="s4-keep">
+      <div class="s4-keep-label">Что сохраняем</div>
+      <div class="s4-keep-item">
+        <b>Антиква и стиль</b>
+        <span>Узнаваемый характер бренда</span>
+      </div>
+      <div class="s4-keep-item">
+        <b>Взнос 0 ₽</b>
+        <span>Сильный оффер франшизы</span>
+      </div>
+      <div class="s4-keep-item">
+        <b>Путь запуска</b>
+        <span>Подробные 10 шагов открытия</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Правая светлая зона: заголовок и 4 ключевые проблемы без лишнего декора -->
+  <div class="s4-right">
+    <div>
+      <h2 class="s4-title">Аудит <em>сайта</em></h2>
+      <p class="s4-sub">Разбор страницы surfcoffee.ru/open до редизайна</p>
+    </div>
+
+    <div>
+      <div class="s4-probs-kicker">Главные проблемы текущей версии</div>
+      <div class="s4-probs">
+        <div class="s4-prob">
+          <h3>Пустой первый экран</h3>
+          <p>Абстрактный слоган без выгоды и фото, меню уводит с&nbsp;лендинга.</p>
+        </div>
+        <div class="s4-prob">
+          <h3>Нет кейсов и P&amp;L</h3>
+          <p>Отсутствуют примеры спотов с прибылью, форматы и лид-магнит.</p>
+        </div>
+        <div class="s4-prob">
+          <h3>Нет карты и сроков</h3>
+          <p>Непонятно, какие города свободны и сколько длится открытие.</p>
+        </div>
+        <div class="s4-prob">
+          <h3>Мало доверия</h3>
+          <p>Нет команды и отзывов, детали спрятаны в список из 17&nbsp;пунктов.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===================== СЛАЙД 5: ПЕРСОНА 1 — АНДРЕЙ, 37 ЛЕТ ===================== -->
+<section class="slide s-pers" id="sl5">
+  <svg class="s-pers-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s5BgTone" x1="0" y1="0" x2="1920" y2="620" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA"/>
+        <stop offset="62%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s5WaveLight" x1="0" y1="520" x2="1920" y2="640" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.70"/>
+      </linearGradient>
+      <linearGradient id="s5WaveShade" x1="0" y1="560" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.46"/>
+      </linearGradient>
+      <clipPath id="s5DeepClip">
+        <path d="M 0 596 C 350 538, 700 622, 1080 582 C 1420 546, 1688 594, 1920 558 L 1920 1080 L 0 1080 Z"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1920" height="1080" fill="url(#s5BgTone)"/>
+
+    <path d="M 0 562 C 340 508, 690 598, 1070 554 C 1410 516, 1680 572, 1920 526 L 1920 1080 L 0 1080 Z"
+          fill="url(#s5WaveLight)"/>
+
+    <g clip-path="url(#s5DeepClip)">
+      <rect x="0" y="520" width="1920" height="560" fill="#5D483A"/>
+      <rect x="0" y="520" width="1920" height="560" fill="url(#s5WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s-pers-top">
+    <div class="s1-brand">
+      <img src="assets/logo-brand.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <div class="s-pers-head">
+      <div class="s-pers-identity">
+        <div class="s-pers-photo">
+          <img src="assets/team-6.jpg" alt="Персона 1 — Андрей, 37 лет">
+        </div>
+        <div class="s-pers-meta">
+          <div class="s-pers-kicker">Персона 01</div>
+          <h2 class="s-pers-title">Андрей, <em>37</em></h2>
+          <p class="s-pers-sub">Руководитель отдела продаж, Екатеринбург.<br>Хочет открыть первую кофейню и&nbsp;выйти из&nbsp;найма.</p>
+        </div>
+      </div>
+
+      <div class="s-pers-nums">
+        <div class="s-pers-num">
+          <b>7 млн ₽</b>
+          <span>капитал, остаток готов взять в&nbsp;кредит</span>
+        </div>
+        <div class="s-pers-num">
+          <b>4,5 млн ₽</b>
+          <span>совокупный доход семьи в&nbsp;год</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s-pers-grid">
+    <div class="s-pers-blocks">
+      <div class="s-pers-block">
+        <h3>Цель</h3>
+        <p>Открыть один спот известного бренда, выйти на окупаемость и сделать кофейню основным доходом.</p>
+      </div>
+      <div class="s-pers-block">
+        <h3>Главные барьеры</h3>
+        <p>Нет опыта в общепите, страх не окупить вложения, непонятны сроки запуска и кто поможет с локацией.</p>
+      </div>
+      <div class="s-pers-block">
+        <h3>Ответ в дизайне</h3>
+        <p>Кейсы реальных спотов с прибылью, таймлайн из&nbsp;10&nbsp;шагов со сроками и живая&nbsp;команда&nbsp;франчайзинга.</p>
+      </div>
+    </div>
+
+    <div class="s-pers-bars">
+      <div class="s-bar-row">
+        <div class="s-bar-top"><b>Лояльность к Surf Coffee®</b><span>Постоянный гость</span></div>
+        <div class="s-bar-track"><div class="s-bar-fill" style="width:90%"></div></div>
+      </div>
+      <div class="s-bar-row">
+        <div class="s-bar-top"><b>Потребность в сопровождении</b><span>Первый бизнес</span></div>
+        <div class="s-bar-track"><div class="s-bar-fill" style="width:95%"></div></div>
+      </div>
+      <div class="s-bar-row">
+        <div class="s-bar-top"><b>Готовность к запуску</b><span>7 млн ₽ + кредит</span></div>
+        <div class="s-bar-track"><div class="s-bar-fill" style="width:76%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===================== СЛАЙД 6: ПЕРСОНА 2 — МАРИНА, 44 ГОДА ===================== -->
+<section class="slide s-pers" id="sl6">
+  <svg class="s-pers-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s6BgTone" x1="0" y1="0" x2="1920" y2="620" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA"/>
+        <stop offset="62%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s6WaveLight" x1="0" y1="520" x2="1920" y2="640" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.70"/>
+      </linearGradient>
+      <linearGradient id="s6WaveShade" x1="0" y1="560" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.46"/>
+      </linearGradient>
+      <clipPath id="s6DeepClip">
+        <path d="M 0 596 C 350 538, 700 622, 1080 582 C 1420 546, 1688 594, 1920 558 L 1920 1080 L 0 1080 Z"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1920" height="1080" fill="url(#s6BgTone)"/>
+
+    <path d="M 0 562 C 340 508, 690 598, 1070 554 C 1410 516, 1680 572, 1920 526 L 1920 1080 L 0 1080 Z"
+          fill="url(#s6WaveLight)"/>
+
+    <g clip-path="url(#s6DeepClip)">
+      <rect x="0" y="520" width="1920" height="560" fill="#5D483A"/>
+      <rect x="0" y="520" width="1920" height="560" fill="url(#s6WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s-pers-top">
+    <div class="s1-brand">
+      <img src="assets/logo-brand.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <div class="s-pers-head">
+      <div class="s-pers-identity">
+        <div class="s-pers-photo">
+          <img src="assets/team-7.jpg" alt="Персона 2 — Марина, 44 года">
+        </div>
+        <div class="s-pers-meta">
+          <div class="s-pers-kicker">Персона 02</div>
+          <h2 class="s-pers-title">Марина, <em>44</em></h2>
+          <p class="s-pers-sub">Владелица двух салонов красоты, Казань.<br>Диверсифицирует бизнес и сравнивает франшизы по&nbsp;цифрам.</p>
+        </div>
+      </div>
+
+      <div class="s-pers-nums">
+        <div class="s-pers-num">
+          <b>25 млн ₽</b>
+          <span>свободный капитал для инвестиций</span>
+        </div>
+        <div class="s-pers-num">
+          <b>9 млн ₽</b>
+          <span>годовой доход от текущего бизнеса</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s-pers-grid">
+    <div class="s-pers-blocks">
+      <div class="s-pers-block">
+        <h3>Цель</h3>
+        <p>Выбрать надёжную франшизу с прозрачной экономикой и открыть сеть из&nbsp;нескольких&nbsp;кофеен.</p>
+      </div>
+      <div class="s-pers-block">
+        <h3>Главные барьеры</h3>
+        <p>Не верит красивым слоганам: нужны реальные цифры, понятные условия и статус доступности её региона.</p>
+      </div>
+      <div class="s-pers-block">
+        <h3>Ответ в дизайне</h3>
+        <p>Ключевые метрики под первым экраном, карта со статусами регионов и кнопка «Получить P&amp;L спотов».</p>
+      </div>
+    </div>
+
+    <div class="s-pers-bars">
+      <div class="s-bar-row">
+        <div class="s-bar-top"><b>Фокус на цифрах и P&amp;L</b><span>Сравнивает франшизы</span></div>
+        <div class="s-bar-track"><div class="s-bar-fill" style="width:96%"></div></div>
+      </div>
+      <div class="s-bar-row">
+        <div class="s-bar-top"><b>Опыт в управлении бизнесом</b><span>Два салона красоты</span></div>
+        <div class="s-bar-track"><div class="s-bar-fill" style="width:90%"></div></div>
+      </div>
+      <div class="s-bar-row">
+        <div class="s-bar-top"><b>Готовность к сети спотов</b><span>Свободный капитал</span></div>
+        <div class="s-bar-track"><div class="s-bar-fill" style="width:88%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===================== СЛАЙД 7: JOBS TO BE DONE ===================== -->
+<section class="slide s7" id="sl7">
+  <svg class="s7-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s7BgTone" x1="0" y1="300" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA"/>
+        <stop offset="56%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s7WaveLight" x1="0" y1="0" x2="1920" y2="380" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s7WaveShade" x1="0" y1="0" x2="1920" y2="360" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <clipPath id="s7DeepClip">
+        <path d="M 0 0 L 1920 0 L 1920 318
+                 C 1620 356, 1340 294, 1020 330
+                 C 690 368, 360 302, 0 342 Z"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1920" height="1080" fill="url(#s7BgTone)"/>
+
+    <path d="M 0 0 L 1920 0 L 1920 350
+             C 1600 388, 1320 326, 1000 362
+             C 668 398, 344 336, 0 374 Z"
+          fill="url(#s7WaveLight)"/>
+
+    <g clip-path="url(#s7DeepClip)">
+      <rect x="0" y="0" width="1920" height="400" fill="#5D483A"/>
+      <rect x="0" y="0" width="1920" height="400" fill="url(#s7WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s7-head">
+    <div class="s7-brand">
+      <img src="assets/logo.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <div class="s7-title-row">
+      <h2 class="s7-title">Jobs to be Done</h2>
+    </div>
+  </div>
+
+  <div class="s7-grid">
+    <div class="s7-group">
+      <div class="s7-group-kicker">Андрей, 37</div>
+      <div class="s7-group-list cols-2">
+        <article class="s7-item">
+          <span class="s7-item-num">01</span>
+          <h3>Оценить экономику за минуту</h3>
+          <p class="s7-item-need">При переходе из рекламы сразу понять вложения и&nbsp;потенциальный доход.</p>
+          <p class="s7-item-sol"><strong>Решение:</strong> 4&nbsp;цифры под видео и&nbsp;кнопка «Стать партнёром».</p>
+        </article>
+
+        <article class="s7-item">
+          <span class="s7-item-num">02</span>
+          <h3>Поверить в цифры сети</h3>
+          <p class="s7-item-need">Увидеть реальные кофейни и&nbsp;убедиться, что модель действительно работает.</p>
+          <p class="s7-item-sol"><strong>Решение:</strong> кейсы спотов с&nbsp;адресом, прибылью и&nbsp;запросом P&amp;L.</p>
+        </article>
+
+        <article class="s7-item">
+          <span class="s7-item-num">03</span>
+          <h3>Подобрать формат под бюджет</h3>
+          <p class="s7-item-need">Сопоставить свободный капитал с&nbsp;подходящей точкой и&nbsp;сроком возврата.</p>
+          <p class="s7-item-sol"><strong>Решение:</strong> форматы с&nbsp;площадью, CAPEX, EBITDA и&nbsp;сроками.</p>
+        </article>
+
+        <article class="s7-item">
+          <span class="s7-item-num">04</span>
+          <h3>Спланировать запуск точки</h3>
+          <p class="s7-item-need">Узнать сроки открытия и&nbsp;кто поможет запустить бизнес без&nbsp;опыта в&nbsp;общепите.</p>
+          <p class="s7-item-sol"><strong>Решение:</strong> таймлайн из&nbsp;10&nbsp;шагов со сроками и&nbsp;блок команды.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="s7-group">
+      <div class="s7-group-kicker">Марина, 44</div>
+      <div class="s7-group-list cols-1">
+        <article class="s7-item">
+          <span class="s7-item-num">05</span>
+          <h3>Сравнить условия франшиз</h3>
+          <p class="s7-item-need">Получить подробную финансовую модель для&nbsp;спокойного сравнения брендов.</p>
+          <p class="s7-item-sol"><strong>Решение:</strong> условия в&nbsp;карточках, P&amp;L спотов и&nbsp;модель за&nbsp;контакты.</p>
+        </article>
+
+        <article class="s7-item">
+          <span class="s7-item-num">06</span>
+          <h3>Проверить свой регион</h3>
+          <p class="s7-item-need">Убедиться, что город свободен и&nbsp;не будет конкуренции с&nbsp;другими партнёрами.</p>
+          <p class="s7-item-sol"><strong>Решение:</strong> карта РФ со статусами и&nbsp;выбор города в&nbsp;форме.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 8: АНАЛИЗ 7 КОНКУРЕНТОВ ===================== -->
+<section class="slide s8" id="sl8">
+  <svg class="s8-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s8BgTone" x1="0" y1="0" x2="1280" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA"/>
+        <stop offset="56%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s8WaveLight" x1="1200" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.74"/>
+      </linearGradient>
+      <linearGradient id="s8WaveShade" x1="1260" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.24"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.46"/>
+      </linearGradient>
+      <clipPath id="s8DeepClip">
+        <path d="M 1290 0
+                 C 1226 196, 1308 386, 1272 590
+                 C 1242 758, 1294 926, 1254 1080
+                 L 1920 1080 L 1920 0 Z"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1920" height="1080" fill="url(#s8BgTone)"/>
+
+    <path d="M 1254 0
+             C 1188 188, 1272 376, 1236 584
+             C 1206 756, 1258 924, 1218 1080
+             L 1920 1080 L 1920 0 Z"
+          fill="url(#s8WaveLight)"/>
+
+    <g clip-path="url(#s8DeepClip)">
+      <rect x="1200" y="0" width="720" height="1080" fill="#5D483A"/>
+      <rect x="1200" y="0" width="720" height="1080" fill="url(#s8WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s8-left">
+    <div class="s1-brand">
+      <img src="assets/logo-brand.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <h2 class="s8-title"><em>5</em>&nbsp;конкурентов</h2>
+    <p class="s8-sub">Пять прямых кофейных сетей из&nbsp;анализа&nbsp;ПР2</p>
+
+    <div class="s8-kicker">Прямые конкуренты</div>
+
+    <div class="s8-list">
+      <div class="s8-row">
+        <div>
+          <h3>Дринкит</h3>
+          <p>220+ кофеен, цифровые заказы, 22 региона; рентабельность 20&nbsp;%</p>
+        </div>
+        <div class="s8-stat">
+          <b>≈ 15 млн ₽</b>
+          <span>взнос от 1 млн ₽, от 3 лет</span>
+        </div>
+      </div>
+
+      <div class="s8-row">
+        <div>
+          <h3>Stars Coffee</h3>
+          <p>120 точек, около 1,2 млн чашек в&nbsp;месяц</p>
+        </div>
+        <div class="s8-stat">
+          <b>12–19 млн ₽</b>
+          <span>прибыль ≈ 1 млн ₽/мес.</span>
+        </div>
+      </div>
+
+      <div class="s8-row">
+        <div>
+          <h3>One Plus Coffee</h3>
+          <p>400+ кофеен в&nbsp;60 городах, формат «кофе с&nbsp;собой»</p>
+        </div>
+        <div class="s8-stat">
+          <b>от 200 тыс. ₽</b>
+          <span>заявленный доход в&nbsp;месяц</span>
+        </div>
+      </div>
+
+      <div class="s8-row">
+        <div>
+          <h3>Кофелайк</h3>
+          <p>900+ кофеен в&nbsp;135+ городах, низкий порог входа</p>
+        </div>
+        <div class="s8-stat">
+          <b>от 1 млн ₽</b>
+          <span>взнос 250–350 тыс. ₽, 60 дней</span>
+        </div>
+      </div>
+
+      <div class="s8-row">
+        <div>
+          <h3>Правда Кофе</h3>
+          <p>160+ кофеен в&nbsp;сегменте доступного качественного кофе</p>
+        </div>
+        <div class="s8-stat">
+          <b>от 2,6 млн ₽</b>
+          <span>взнос 420 тыс. ₽, 10–18 мес.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s8-right">
+    <div class="s8-bench">
+      <div class="s8-bench-kicker">Позиция Surf Coffee®</div>
+      <b>0 ₽ взнос</b>
+      <p>Инвестиции от 9&nbsp;млн&nbsp;₽,<br>окупаемость от 18&nbsp;мес., более&nbsp;300&nbsp;спотов.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 9: СРАВНИТЕЛЬНАЯ ТАБЛИЦА И ВЫВОДЫ ПР2 ===================== -->
+<section class="slide s9" id="sl9">
+  <svg class="s9-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s9BgTone" x1="0" y1="0" x2="1920" y2="820" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA"/>
+        <stop offset="48%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s9WaveLight" x1="0" y1="750" x2="1920" y2="880" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s9WaveShade" x1="0" y1="780" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.46"/>
+      </linearGradient>
+      <clipPath id="s9DeepClip">
+        <path d="M 0 848 C 360 816, 720 864, 1080 838 C 1420 814, 1680 854, 1920 828 L 1920 1080 L 0 1080 Z"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1920" height="1080" fill="url(#s9BgTone)"/>
+
+    <path d="M 0 820 C 350 788, 710 838, 1070 810 C 1410 784, 1672 826, 1920 800 L 1920 1080 L 0 1080 Z"
+          fill="url(#s9WaveLight)"/>
+
+    <g clip-path="url(#s9DeepClip)">
+      <rect x="0" y="740" width="1920" height="340" fill="#5D483A"/>
+      <rect x="0" y="740" width="1920" height="340" fill="url(#s9WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s9-top">
+    <div class="s1-brand">
+      <img src="assets/logo-brand.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <div class="s9-title-row">
+      <h2 class="s9-title">Сравнение <em>лендингов</em></h2>
+      <div class="s9-legend">
+        <div class="s9-leg-item"><span class="s9-mark yes">+</span><span>есть</span></div>
+        <div class="s9-leg-item"><span class="s9-mark mid">±</span><span>частично</span></div>
+        <div class="s9-leg-item"><span class="s9-mark no">–</span><span>нет</span></div>
+      </div>
+    </div>
+
+    <div class="s9-table">
+      <div class="s9-tr head">
+        <span>Элемент лендинга (ПР2)</span>
+        <span class="surf-col">Surf до</span>
+        <span>Дринкит</span>
+        <span>Stars</span>
+        <span>One Plus</span>
+        <span>Кофелайк</span>
+        <span>Правда</span>
+        <span>Шоколадница</span>
+        <span>Крошка Картошка</span>
+      </div>
+
+      <div class="s9-tr alt">
+        <span class="s9-label">Выгода и цифры на первом экране</span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark mid">±</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark mid">±</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+      </div>
+
+      <div class="s9-tr">
+        <span class="s9-label">Инвестиции, взнос и роялти</span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark mid">±</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+      </div>
+
+      <div class="s9-tr alt">
+        <span class="s9-label">Форматы и разбивка инвестиций</span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+      </div>
+
+      <div class="s9-tr">
+        <span class="s9-label">Примеры кофеен с цифрами</span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+      </div>
+
+      <div class="s9-tr alt">
+        <span class="s9-label">Отзывы партнёров</span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark mid">±</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+      </div>
+
+      <div class="s9-tr">
+        <span class="s9-label">Лид-магнит (P&amp;L и финмодель)</span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+      </div>
+
+      <div class="s9-tr alt">
+        <span class="s9-label">Фокус только на франчайзи</span>
+        <span class="s9-cell"><span class="s9-mark mid">±</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+      </div>
+
+      <div class="s9-tr">
+        <span class="s9-label">Фотографии атмосферы</span>
+        <span class="s9-cell"><span class="s9-mark mid">±</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+        <span class="s9-cell"><span class="s9-mark no">–</span></span>
+        <span class="s9-cell"><span class="s9-mark mid">±</span></span>
+        <span class="s9-cell"><span class="s9-mark yes">+</span></span>
+      </div>
+
+      <div class="s9-tr total">
+        <span class="s9-label">Итого «+» из 8</span>
+        <span class="s9-cell"><b class="s9-sum surf-col">1</b></span>
+        <span class="s9-cell"><b class="s9-sum">6</b></span>
+        <span class="s9-cell"><b class="s9-sum">6</b></span>
+        <span class="s9-cell"><b class="s9-sum">2</b></span>
+        <span class="s9-cell"><b class="s9-sum">6</b></span>
+        <span class="s9-cell"><b class="s9-sum">6</b></span>
+        <span class="s9-cell"><b class="s9-sum">3</b></span>
+        <span class="s9-cell"><b class="s9-sum">4</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="s9-foot">
+    <div class="s9-out">
+      <h3>Цифры и кейсы</h3>
+      <p>4 метрики сразу под видео<br>и реальные споты с&nbsp;прибылью.</p>
+    </div>
+    <div class="s9-out">
+      <h3>Форматы и карта</h3>
+      <p>CAPEX, окупаемость, EBITDA<br>и статусы регионов РФ.</p>
+    </div>
+    <div class="s9-out">
+      <h3>Путь и команда</h3>
+      <p>Таймлайн из&nbsp;10&nbsp;шагов со&nbsp;сроками,<br>отзывы и&nbsp;живые лица.</p>
+    </div>
+    <div class="s9-out">
+      <h3>Лид-магнит P&amp;L</h3>
+      <p>Бизнес-модель за контакты.<br>Цель редизайна — 8&nbsp;из&nbsp;8&nbsp;«+».</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 10: АРХИТЕКТУРА САЙТА (ПР3) ===================== -->
+<section class="slide s10" id="sl10">
+  <svg class="s10-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s10BgTone" x1="640" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA"/>
+        <stop offset="42%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s10WaveLight" x1="0" y1="0" x2="760" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="52%" stop-color="#5D483A" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s10WaveShade" x1="0" y1="0" x2="700" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <clipPath id="s10DeepClip">
+        <path d="M 0 0 L 664 0
+                 C 722 198, 638 396, 678 600
+                 C 712 778, 646 934, 690 1080
+                 L 0 1080 Z"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1920" height="1080" fill="url(#s10BgTone)"/>
+
+    <path d="M 0 0 L 700 0
+             C 760 192, 676 392, 716 598
+             C 750 778, 682 936, 728 1080
+             L 0 1080 Z"
+          fill="url(#s10WaveLight)"/>
+
+    <g clip-path="url(#s10DeepClip)">
+      <rect x="0" y="0" width="760" height="1080" fill="#5D483A"/>
+      <rect x="0" y="0" width="760" height="1080" fill="url(#s10WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s10-left">
+    <div class="s7-brand">
+      <img src="assets/logo.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <div>
+      <h2 class="s10-title">Архитектура<br><em>сайта</em></h2>
+      <p class="s10-sub">Три уровня из&nbsp;ПР3: последовательная<br>воронка от&nbsp;первого интереса к&nbsp;заявке.</p>
+    </div>
+
+    <div class="s10-stats">
+      <div class="s10-stat">
+        <b>14</b>
+        <span>секций<br>лендинга</span>
+      </div>
+      <div class="s10-stat">
+        <b>6</b>
+        <span>якорей<br>меню</span>
+      </div>
+      <div class="s10-stat">
+        <b>2</b>
+        <span>всплывающих<br>окна</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="s10-right">
+    <div class="s10-tiers">
+      <div class="s10-tier">
+        <div class="s10-tier-head">
+          <h3>Интерес и выгода</h3>
+          <div class="s10-tier-right">
+            <span class="s10-tier-lvl">Уровень 1</span>
+            <span class="s10-tier-range">Блоки 01–04</span>
+          </div>
+        </div>
+        <div class="s10-items">
+          <div class="s10-item"><b>01</b><span>Шапка с&nbsp;6&nbsp;якорями меню</span></div>
+          <div class="s10-item"><b>02</b><span>Первый экран: видео и&nbsp;0&nbsp;₽</span></div>
+          <div class="s10-item"><b>03</b><span>Цифры и&nbsp;3&nbsp;спота с&nbsp;прибылью</span></div>
+          <div class="s10-item"><b>04</b><span>Карта присутствия (300+)</span></div>
+        </div>
+      </div>
+
+      <div class="s10-tier">
+        <div class="s10-tier-head">
+          <h3>Условия и формат</h3>
+          <div class="s10-tier-right">
+            <span class="s10-tier-lvl">Уровень 2</span>
+            <span class="s10-tier-range">Блоки 05–08</span>
+          </div>
+        </div>
+        <div class="s10-items">
+          <div class="s10-item"><b>05</b><span>Условия: один спот / сеть</span></div>
+          <div class="s10-item"><b>06</b><span>Экосистема (6&nbsp;элементов)</span></div>
+          <div class="s10-item"><b>07</b><span>Форматы: CAPEX и&nbsp;EBITDA</span></div>
+          <div class="s10-item"><b>08</b><span>Галерея интерьеров спотов</span></div>
+        </div>
+      </div>
+
+      <div class="s10-tier">
+        <div class="s10-tier-head">
+          <h3>Доверие и заявка</h3>
+          <div class="s10-tier-right">
+            <span class="s10-tier-lvl">Уровень 3</span>
+            <span class="s10-tier-range">Блоки 09–14</span>
+          </div>
+        </div>
+        <div class="s10-items">
+          <div class="s10-item"><b>09</b><span>10&nbsp;шагов запуска со&nbsp;сроками</span></div>
+          <div class="s10-item"><b>10</b><span>Ценности серф-культуры</span></div>
+          <div class="s10-item"><b>11</b><span>Отзывы и&nbsp;коллаборации</span></div>
+          <div class="s10-item"><b>12</b><span>Команда франчайзинга</span></div>
+          <div class="s10-item"><b>13</b><span>Форма заявки в&nbsp;2&nbsp;шага</span></div>
+          <div class="s10-item"><b>14</b><span>Подвал, pop-up и&nbsp;cookie</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 11: СХЕМА АРХИТЕКТУРЫ (ПР3, 3-УРОВНЕВОЕ ДЕРЕВО) ===================== -->
+<section class="slide s11" id="sl11">
+<svg class="s11-tree" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s11BgTone" x1="0" y1="180" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4EFEA" stop-opacity="0.35"/>
+      <stop offset="45%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="s11WaveLight" x1="0" y1="0" x2="1920" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="s11WaveShade" x1="0" y1="0" x2="1920" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="s11RootShade" x1="864" y1="530" x2="1056" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5D483A"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.42"/>
+    </linearGradient>
+    <clipPath id="s11DeepClip">
+      <path d="M 0 0 L 1920 0 L 1920 208 C 1580 236, 1290 194, 960 218 C 620 242, 320 198, 0 224 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#s11BgTone)"/>
+  <path d="M 0 0 L 1920 0 L 1920 228 C 1572 254, 1280 214, 950 236 C 610 258, 310 216, 0 244 Z" fill="url(#s11WaveLight)"/>
+  <g clip-path="url(#s11DeepClip)">
+    <rect x="0" y="0" width="1920" height="260" fill="#5D483A"/>
+    <rect x="0" y="0" width="1920" height="260" fill="url(#s11WaveShade)"/>
+  </g>
+
+  <g transform="translate(0, 26)">
+  <text x="490" y="238" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="700" letter-spacing="0.9" fill="#5D483A" fill-opacity="0.62">3 УРОВЕНЬ (ЭЛЕМЕНТЫ)</text>
+  <text x="634" y="238" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" font-weight="700" letter-spacing="0.9" fill="#5D483A" fill-opacity="0.62">2 УРОВЕНЬ (БЛОКИ 1–8)</text>
+  <text x="960" y="238" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" font-weight="700" letter-spacing="0.9" fill="#5D483A" fill-opacity="0.62">1 УРОВЕНЬ</text>
+  <text x="1286" y="238" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" font-weight="700" letter-spacing="0.9" fill="#5D483A" fill-opacity="0.62">2 УРОВЕНЬ (БЛОКИ 9–14, ОКНА)</text>
+  <text x="1430" y="238" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="700" letter-spacing="0.9" fill="#5D483A" fill-opacity="0.62">3 УРОВЕНЬ (ЭЛЕМЕНТЫ И ОКНА)</text>
+  <path d="M 864.0 639.0 C 800.0 639.0, 800.0 306.2, 736 306.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 532 306.2 C 510 306.2, 512 279.8, 490 279.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 306.2 C 510 306.2, 512 306.2, 490 306.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 306.2 C 510 306.2, 512 332.8, 490 332.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 864.0 639.0 C 800.0 639.0, 800.0 393.8, 736 393.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 532 393.8 C 510 393.8, 512 367.2, 490 367.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 393.8 C 510 393.8, 512 393.8, 490 393.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 393.8 C 510 393.8, 512 420.2, 490 420.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 864.0 639.0 C 800.0 639.0, 800.0 481.2, 736 481.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 532 481.2 C 510 481.2, 512 454.8, 490 454.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 481.2 C 510 481.2, 512 481.2, 490 481.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 481.2 C 510 481.2, 512 507.8, 490 507.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 864.0 639.0 C 800.0 639.0, 800.0 568.8, 736 568.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 532 568.8 C 510 568.8, 512 542.2, 490 542.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 568.8 C 510 568.8, 512 568.8, 490 568.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 568.8 C 510 568.8, 512 595.2, 490 595.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 864.0 639.0 C 800.0 639.0, 800.0 656.2, 736 656.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 532 656.2 C 510 656.2, 512 629.8, 490 629.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 656.2 C 510 656.2, 512 656.2, 490 656.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 656.2 C 510 656.2, 512 682.8, 490 682.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 864.0 639.0 C 800.0 639.0, 800.0 770.2, 736 770.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 532 770.2 C 510 770.2, 512 717.2, 490 717.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 770.2 C 510 770.2, 512 743.8, 490 743.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 770.2 C 510 770.2, 512 770.2, 490 770.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 770.2 C 510 770.2, 512 796.8, 490 796.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 770.2 C 510 770.2, 512 823.2, 490 823.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 864.0 639.0 C 800.0 639.0, 800.0 897.5, 736 897.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 532 897.5 C 510 897.5, 512 857.8, 490 857.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 897.5 C 510 897.5, 512 884.2, 490 884.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 897.5 C 510 897.5, 512 910.8, 490 910.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 897.5 C 510 897.5, 512 937.2, 490 937.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 864.0 639.0 C 800.0 639.0, 800.0 985.0, 736 985.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 532 985.0 C 510 985.0, 512 971.8, 490 971.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 532 985.0 C 510 985.0, 512 998.2, 490 998.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1056.0 639.0 C 1120.0 639.0, 1120.0 350.0, 1184 350.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 1388 350.0 C 1410 350.0, 1408 297.0, 1430 297.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 350.0 C 1410 350.0, 1408 323.5, 1430 323.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 350.0 C 1410 350.0, 1408 350.0, 1430 350.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 350.0 C 1410 350.0, 1408 376.5, 1430 376.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 350.0 C 1410 350.0, 1408 403.0, 1430 403.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1056.0 639.0 C 1120.0 639.0, 1120.0 477.2, 1184 477.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 1388 477.2 C 1410 477.2, 1408 437.5, 1430 437.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 477.2 C 1410 477.2, 1408 464.0, 1430 464.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 477.2 C 1410 477.2, 1408 490.5, 1430 490.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 477.2 C 1410 477.2, 1408 517.0, 1430 517.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1056.0 639.0 C 1120.0 639.0, 1120.0 564.8, 1184 564.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 1388 564.8 C 1410 564.8, 1408 551.5, 1430 551.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 564.8 C 1410 564.8, 1408 578.0, 1430 578.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1056.0 639.0 C 1120.0 639.0, 1120.0 639.0, 1184 639.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 1388 639.0 C 1410 639.0, 1408 612.5, 1430 612.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 639.0 C 1410 639.0, 1408 639.0, 1430 639.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 639.0 C 1410 639.0, 1408 665.5, 1430 665.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1056.0 639.0 C 1120.0 639.0, 1120.0 753.0, 1184 753.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 1388 753.0 C 1410 753.0, 1408 700.0, 1430 700.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 753.0 C 1410 753.0, 1408 726.5, 1430 726.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 753.0 C 1410 753.0, 1408 753.0, 1430 753.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 753.0 C 1410 753.0, 1408 779.5, 1430 779.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 753.0 C 1410 753.0, 1408 806.0, 1430 806.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1056.0 639.0 C 1120.0 639.0, 1120.0 880.2, 1184 880.2" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 1388 880.2 C 1410 880.2, 1408 840.5, 1430 840.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 880.2 C 1410 880.2, 1408 867.0, 1430 867.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 880.2 C 1410 880.2, 1408 893.5, 1430 893.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 880.2 C 1410 880.2, 1408 920.0, 1430 920.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1056.0 639.0 C 1120.0 639.0, 1120.0 967.8, 1184 967.8" stroke="#5D483A" stroke-width="2" stroke-opacity="0.58" fill="none"/>
+  <path d="M 1388 967.8 C 1410 967.8, 1408 954.5, 1430 954.5" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <path d="M 1388 967.8 C 1410 967.8, 1408 981.0, 1430 981.0" stroke="#5D483A" stroke-width="2" stroke-opacity="0.38" fill="none"/>
+  <g>
+    <rect x="864.0" y="540.0" width="192.0" height="198.0" rx="20" fill="#5D483A"/>
+    <rect x="864.0" y="540.0" width="192.0" height="198.0" rx="20" fill="url(#s11RootShade)" opacity="0.55"/>
+    <text x="960" y="598.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#F4EFEA" fill-opacity="0.72">ЛЕНДИНГ ФРАНШИЗЫ</text>
+    <text x="960" y="644.0" text-anchor="middle" font-family="Prata, Georgia, serif" font-size="25" fill="#FFFFFF">Surf Coffee®</text>
+    <text x="960" y="678.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="500" fill="#F4EFEA" fill-opacity="0.82">surfcoffee.ru/open</text>
+  </g>
+  <rect x="532" y="275.2" width="204" height="62.0" rx="12" fill="#5D483A"/>
+  <text x="634" y="304.2" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">1. Шапка</text>
+  <text x="634" y="320.2" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">навигация</text>
+  <rect x="232.6" y="268.8" width="257.4" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="283.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Логотип Surf Coffee® по центру → наверх</text>
+  <rect x="57.9" y="295.2" width="432.1" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="310.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Якорное меню: Споты, Условия, Форматы, Как открыть, Команда, Контакты</text>
+  <rect x="281.9" y="321.8" width="208.1" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="336.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Бургер-меню в мобильной версии</text>
+  <rect x="532" y="362.8" width="204" height="62.0" rx="12" fill="#5D483A"/>
+  <text x="634" y="391.8" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">2. Первый экран</text>
+  <text x="634" y="407.8" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">видео</text>
+  <rect x="338.4" y="356.2" width="151.6" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="371.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Фоновое видео из спота</text>
+  <rect x="249.5" y="382.8" width="240.5" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="397.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Заголовок: «Откройте спот без взноса»</text>
+  <rect x="247.1" y="409.2" width="242.9" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="424.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Кнопка «Стать партнёром» (закреплена)</text>
+  <rect x="532" y="450.2" width="204" height="62.0" rx="12" fill="#5D483A"/>
+  <text x="634" y="479.2" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">3. Цифры и споты</text>
+  <text x="634" y="495.2" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">меню: Споты</text>
+  <rect x="233.3" y="443.8" width="256.7" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="458.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">4 цифры: от 9 млн ₽, 0 ₽, от 18 мес., ≈ 20 %</text>
+  <rect x="247.1" y="470.2" width="242.9" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="485.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">3 карточки: фото, город, адрес, прибыль</text>
+  <rect x="245.4" y="496.8" width="244.6" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="511.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Кнопка «Получить P&amp;L спотов» → форма</text>
+  <rect x="532" y="537.8" width="204" height="62.0" rx="12" fill="#5D483A"/>
+  <text x="634" y="566.8" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">4. Карта присутствия</text>
+  <text x="634" y="582.8" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">карта РФ</text>
+  <rect x="263.2" y="531.2" width="226.8" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="546.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">300+ предприятий, 2000+ сотр., 65 м²</text>
+  <rect x="322.4" y="557.8" width="167.6" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="572.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Карта России с регионами</text>
+  <rect x="291.6" y="584.2" width="198.4" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="599.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Статусы: ищем, найден, закрыто</text>
+  <rect x="532" y="625.2" width="204" height="62.0" rx="12" fill="#5D483A"/>
+  <text x="634" y="654.2" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">5. Условия</text>
+  <text x="634" y="670.2" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">меню: Условия</text>
+  <rect x="274.0" y="618.8" width="216.0" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="633.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">«Один спот»: 0 ₽, от 9 млн ₽, 7,88 %</text>
+  <rect x="287.8" y="645.2" width="202.2" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="660.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">«Сеть спотов»: условия для сети</text>
+  <rect x="239.0" y="671.8" width="251.0" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="686.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Поддержка: подготовка → запуск → старт</text>
+  <rect x="532" y="739.2" width="204" height="62.0" rx="12" fill="#5D483A"/>
+  <text x="634" y="768.2" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">6. Экосистема</text>
+  <text x="634" y="784.2" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">слайдер</text>
+  <rect x="314.2" y="706.2" width="175.8" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="721.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Фабрика Blue Hawaii Roast™</text>
+  <rect x="296.6" y="732.8" width="193.4" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="747.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Собственное мебельное ателье</text>
+  <rect x="274.8" y="759.2" width="215.2" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="774.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Surf Coffee® University (бариста)</text>
+  <rect x="266.9" y="785.8" width="223.1" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="800.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Программа лояльности и IT-сервисы</text>
+  <rect x="295.3" y="812.2" width="194.7" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="827.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Логистика и гарантия поставок</text>
+  <rect x="532" y="866.5" width="204" height="62.0" rx="12" fill="#5D483A"/>
+  <text x="634" y="895.5" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">7. Форматы спотов</text>
+  <text x="634" y="911.5" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">меню: Форматы</text>
+  <rect x="253.5" y="846.8" width="236.5" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="861.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Вкладки форматов и схема планировки</text>
+  <rect x="294.2" y="873.2" width="195.8" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="888.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Описание и площадь помещения</text>
+  <rect x="257.5" y="899.8" width="232.5" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="914.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">CAPEX, окупаемость, средняя EBITDA</text>
+  <rect x="224.7" y="926.2" width="265.3" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="941.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Кнопка «Получить бизнес-модель» → форма</text>
+  <rect x="532" y="963.0" width="204" height="44.0" rx="12" fill="#5D483A"/>
+  <text x="634" y="983.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">8. Галерея спотов</text>
+  <text x="634" y="999.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">слайдер</text>
+  <rect x="290.5" y="960.8" width="199.5" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="975.8" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Полноэкранные фото интерьеров</text>
+  <rect x="276.8" y="987.2" width="213.2" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="479.0" y="1002.2" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Миниатюры и подпись адреса спота</text>
+  <rect x="1184" y="319.0" width="204" height="62.0" rx="12" fill="#5D483A"/>
+  <text x="1286" y="348.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">9. Как стать партнёром</text>
+  <text x="1286" y="364.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">меню: Как открыть</text>
+  <rect x="1430" y="286.0" width="227.9" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="301.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">1. Заявка → 2. Интервью → 3. Оферта</text>
+  <rect x="1430" y="312.5" width="190.3" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="327.5" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">4. Помещение → 5. Инструктор</text>
+  <rect x="1430" y="339.0" width="218.7" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="354.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">6. Договоры → 7. Проект помещения</text>
+  <rect x="1430" y="365.5" width="244.0" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="380.5" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">8. Стройка → 9. Команда → 10. Открытие</text>
+  <rect x="1430" y="392.0" width="246.6" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="407.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Срок у шага и кнопка «Оставить заявку»</text>
+  <rect x="1184" y="446.2" width="204" height="62.0" rx="12" fill="#5D483A"/>
+  <text x="1286" y="475.2" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">10. Ценности</text>
+  <text x="1286" y="491.2" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">слайдер</text>
+  <rect x="1430" y="426.5" width="141.7" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="441.5" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Делай то, что любишь</text>
+  <rect x="1430" y="453.0" width="184.8" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="468.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Дух свободы и серф-культура</text>
+  <rect x="1430" y="479.5" width="218.0" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="494.5" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Сообщество: где встречаются люди</text>
+  <rect x="1430" y="506.0" width="175.8" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="521.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Creative Village → Telegram</text>
+  <rect x="1184" y="542.8" width="204" height="44.0" rx="12" fill="#5D483A"/>
+  <text x="1286" y="562.8" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">11. Отзывы и бренды</text>
+  <text x="1286" y="578.8" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">карусели</text>
+  <rect x="1430" y="540.5" width="205.9" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="555.5" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Отзывы: фото, имя, город, цитата</text>
+  <rect x="1430" y="567.0" width="162.6" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="582.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Коллаборации с брендами</text>
+  <rect x="1184" y="608.0" width="204" height="62.0" rx="12" fill="#5D483A"/>
+  <text x="1286" y="637.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">12. Команда</text>
+  <text x="1286" y="653.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">меню: Команда</text>
+  <rect x="1430" y="601.5" width="167.6" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="616.5" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Карточки: фото, имя, роль</text>
+  <rect x="1430" y="628.0" width="216.0" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="643.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Роли: открытия, регионы, поиск, HR</text>
+  <rect x="1430" y="654.5" width="221.8" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="669.5" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Контакт девелопера вашего региона</text>
+  <rect x="1184" y="722.0" width="204" height="62.0" rx="12" fill="#5D483A"/>
+  <text x="1286" y="751.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">13. Форма заявки</text>
+  <text x="1286" y="767.0" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">меню: Контакты</text>
+  <rect x="1430" y="689.0" width="211.0" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="704.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Шаг 1: имя, телефон, e-mail, город</text>
+  <rect x="1430" y="715.5" width="210.8" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="730.5" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Выбор формата спота (из вкладок)</text>
+  <rect x="1430" y="742.0" width="222.2" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="757.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Шаг 2: инвестиции, опыт, помещ., TG</text>
+  <rect x="1430" y="768.5" width="261.6" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="783.5" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Согласие ПД, ошибка и hello@surfcoffee.ru</text>
+  <rect x="1430" y="795.0" width="219.8" height="22.0" rx="6" fill="#FFFFFF" stroke="#5D483A" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="1441.0" y="810.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">«Оставить заявку» → pop-up ответа</text>
+  <rect x="1184" y="849.2" width="204" height="62.0" rx="12" fill="#5D483A"/>
+  <text x="1286" y="878.2" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">14. Подвал</text>
+  <text x="1286" y="894.2" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="500" fill="#F4EFEA" fill-opacity="0.78">контакты</text>
+  <rect x="1430" y="829.5" width="233.0" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="844.5" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Логотип и якорное меню (как в шапке)</text>
+  <rect x="1430" y="856.0" width="219.6" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="871.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">hello@surfcoffee.ru, Telegram, сайт</text>
+  <rect x="1430" y="882.5" width="229.0" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="897.5" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">ООО «Стратфорд Глобал», ОГРН, ИНН</text>
+  <rect x="1430" y="909.0" width="169.0" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="924.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Политика ПД и соглашение</text>
+  <rect x="1184" y="945.8" width="204" height="44.0" rx="12" fill="#FFFFFF" stroke="#5D483A" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1286" y="965.8" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#000000">Всплывающие окна</text>
+  <text x="1286" y="981.8" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" font-weight="600" fill="#5D483A">pop-up / cookie</text>
+  <rect x="1430" y="943.5" width="230.6" height="22.0" rx="6" fill="#FFFFFF" stroke="#5D483A" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="1441.0" y="958.5" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">«Заявка отправлена», срок, «Хорошо»</text>
+  <rect x="1430" y="970.0" width="223.3" height="22.0" rx="6" fill="#F4EFEA"/>
+  <text x="1441.0" y="985.0" text-anchor="start" font-family="Manrope, sans-serif" font-size="11" font-weight="500" fill="#000000">Cookie: «Узнать больше», «Принять»</text>
+  </g>
+</svg>
+
+  <div class="s11-head">
+    <div class="s11-head-left">
+      <div class="s11-brand">
+        <img src="assets/logo.svg" alt="Surf Coffee®">
+        <span>Surf Coffee®</span>
+      </div>
+      <h2 class="s11-title">Схема архитектуры</h2>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 12: СЕТКИ ПР4/ПР5, ГЕШТАЛЬТ И ПРАВКИ ПОД ПР6 ===================== -->
+<section class="slide s12" id="sl12">
+  <svg class="s12-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s12BgTone" x1="0" y1="0" x2="1920" y2="720" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA" stop-opacity="0.55"/>
+        <stop offset="52%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s12WaveLight" x1="0" y1="650" x2="1920" y2="780" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s12WaveShade" x1="0" y1="680" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.46"/>
+      </linearGradient>
+      <clipPath id="s12DeepClip">
+        <path d="M 0 752 C 360 724, 720 766, 1080 742 C 1420 720, 1680 760, 1920 736 L 1920 1080 L 0 1080 Z"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1920" height="1080" fill="url(#s12BgTone)"/>
+
+    <path d="M 0 726 C 350 698, 710 742, 1070 716 C 1410 692, 1672 734, 1920 710 L 1920 1080 L 0 1080 Z"
+          fill="url(#s12WaveLight)"/>
+
+    <g clip-path="url(#s12DeepClip)">
+      <rect x="0" y="640" width="1920" height="440" fill="#5D483A"/>
+      <rect x="0" y="640" width="1920" height="440" fill="url(#s12WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s12-top">
+    <div class="s1-brand">
+      <img src="assets/logo-brand.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <div class="s12-title-row">
+      <h2 class="s12-title">Сетки и <em>вайрфреймы</em></h2>
+    </div>
+
+    <div class="s12-cards">
+      <div class="s12-card">
+        <div class="s12-card-head">
+          <h3>Десктоп (ПР4)</h3>
+          <span>1920 px, 12 колонок</span>
+        </div>
+
+        <svg class="s12-grid-viz" viewBox="0 0 840 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="838" height="154" rx="14" fill="#FFFFFF" stroke="#5D483A" stroke-opacity="0.22" stroke-width="2"/>
+          <text x="70" y="84" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="600" fill="#5D483A" fill-opacity="0.58">320 px</text>
+          <text x="770" y="84" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="600" fill="#5D483A" fill-opacity="0.58">320 px</text>
+          <rect x="140" y="16" width="38" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="187" y="16" width="38" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="234" y="16" width="38" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="281" y="16" width="38" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="328" y="16" width="38" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="375" y="16" width="38" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="422" y="16" width="38" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="469" y="16" width="38" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="516" y="16" width="38" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="563" y="16" width="38" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="610" y="16" width="38" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="657" y="16" width="38" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+        </svg>
+
+        <div class="s12-specs">
+          <div class="s12-spec"><b>1280 px</b><span>контейнер</span></div>
+          <div class="s12-spec"><b>12</b><span>колонок</span></div>
+          <div class="s12-spec"><b>20 px</b><span>межколоночный</span></div>
+          <div class="s12-spec"><b>20–160</b><span>шаг отступов</span></div>
+        </div>
+      </div>
+
+      <div class="s12-card">
+        <div class="s12-card-head">
+          <h3>Мобильная (ПР5)</h3>
+          <span>390 px, 8 колонок</span>
+        </div>
+
+        <svg class="s12-grid-viz" viewBox="0 0 600 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="132" y="1" width="336" height="154" rx="18" fill="#FFFFFF" stroke="#5D483A" stroke-opacity="0.22" stroke-width="2"/>
+          <rect x="152" y="16" width="30" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="190" y="16" width="30" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="228" y="16" width="30" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="266" y="16" width="30" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="304" y="16" width="30" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="342" y="16" width="30" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="380" y="16" width="30" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <rect x="418" y="16" width="30" height="124" rx="4" fill="#5D483A" fill-opacity="0.22"/>
+          <text x="90" y="84" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="600" fill="#5D483A" fill-opacity="0.58">Margin 16</text>
+          <text x="510" y="84" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="600" fill="#5D483A" fill-opacity="0.58">Margin 16</text>
+        </svg>
+
+        <div class="s12-specs">
+          <div class="s12-spec"><b>358 px</b><span>контейнер</span></div>
+          <div class="s12-spec"><b>8</b><span>колонок</span></div>
+          <div class="s12-spec"><b>10 px</b><span>межколоночный</span></div>
+          <div class="s12-spec"><b>≥ 12 px</b><span>мин. кегль</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s12-bot">
+    <div>
+      <div class="s12-bkicker">Принципы гештальта</div>
+      <div class="s12-gestalt">
+        <div class="s12-g">
+          <h4>Близость</h4>
+          <p>Цифры и&nbsp;карточки спотов<br>собраны в&nbsp;единые группы.</p>
+        </div>
+        <div class="s12-g">
+          <h4>Сходство</h4>
+          <p>Общие радиусы 20 и&nbsp;40&nbsp;px,<br>единые кнопки и&nbsp;шрифты.</p>
+        </div>
+        <div class="s12-g">
+          <h4>Непрерывность</h4>
+          <p>Таймлайн из&nbsp;10&nbsp;шагов и&nbsp;ось<br>ведут прямо к&nbsp;форме заявки.</p>
+        </div>
+        <div class="s12-g">
+          <h4>Фигура и фон</h4>
+          <p>Чередование фоновых зон<br>вместо лишних рамок.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="s12-bkicker">Правки при переходе в ПР6</div>
+      <div class="s12-fixes">
+        <div class="s12-fix"><b>01</b><span>На мобилке 3&nbsp;спота перестроены в&nbsp;вертикальный стек</span></div>
+        <div class="s12-fix"><b>02</b><span>Карта РФ очищена от&nbsp;лишнего выпадающего списка</span></div>
+        <div class="s12-fix"><b>03</b><span>Отзывы и&nbsp;команда — бесконечные карусели без&nbsp;стрелок</span></div>
+        <div class="s12-fix"><b>04</b><span>Обводки 2&nbsp;px, 5&nbsp;колонок ценностей и&nbsp;Blue Hawaii Roast™</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 13: ВАЙРФРЕЙМ ДЕСКТОПА (ПР4), ЧАСТЬ 1 ===================== -->
+<section class="slide s13" id="sl13">
+  <svg class="s13-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s13BgTone" x1="0" y1="180" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA" stop-opacity="0.35"/>
+        <stop offset="45%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s13WaveLight" x1="0" y1="0" x2="1920" y2="210" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s13WaveShade" x1="0" y1="0" x2="1920" y2="260" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <clipPath id="s13DeepClip">
+        <path d="M 0 0 L 1920 0 L 1920 208 C 1580 236, 1290 194, 960 218 C 620 242, 320 198, 0 224 Z"/>
+      </clipPath>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#s13BgTone)"/>
+    <path d="M 0 0 L 1920 0 L 1920 228 C 1572 254, 1280 214, 950 236 C 610 258, 310 216, 0 244 Z" fill="url(#s13WaveLight)"/>
+    <g clip-path="url(#s13DeepClip)">
+      <rect x="0" y="0" width="1920" height="260" fill="#5D483A"/>
+      <rect x="0" y="0" width="1920" height="260" fill="url(#s13WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s11-head">
+    <div class="s11-head-left">
+      <div class="s11-brand">
+        <img src="assets/logo.svg" alt="Surf Coffee®">
+        <span>Surf Coffee®</span>
+      </div>
+      <h2 class="s11-title">Вайрфрейм десктопа (1/2)</h2>
+    </div>
+  </div>
+
+  <div class="s13-body">
+    <div class="s13-row-top">
+      <figure class="s13-shot">
+        <div class="s13-frame"><img src="assets/pres/wf-d1.jpg" alt="Шапка и первый экран"></div>
+        <figcaption class="s13-cap"><b>1–2. Шапка и первый экран</b><span>оффер и CTA</span></figcaption>
+      </figure>
+      <figure class="s13-shot">
+        <div class="s13-frame"><img src="assets/pres/wf-d2.jpg" alt="Цифры и примеры спотов"></div>
+        <figcaption class="s13-cap"><b>3. Цифры и споты</b><span>P&amp;L и кейсы</span></figcaption>
+      </figure>
+      <figure class="s13-shot">
+        <div class="s13-frame"><img src="assets/pres/wf-d3.jpg" alt="Карта присутствия"></div>
+        <figcaption class="s13-cap"><b>4. Карта присутствия</b><span>статусы РФ</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="s13-row-bot">
+      <figure class="s13-shot">
+        <div class="s13-frame"><img src="assets/pres/wf-d4.jpg" alt="Экосистема"></div>
+        <figcaption class="s13-cap"><b>6. Экосистема</b><span>слайдер, 6&nbsp;слайдов</span></figcaption>
+      </figure>
+      <figure class="s13-shot">
+        <div class="s13-frame"><img src="assets/pres/wf-d5.jpg" alt="Галерея спотов"></div>
+        <figcaption class="s13-cap"><b>8. Галерея спотов</b><span>полный экран</span></figcaption>
+      </figure>
+      <aside class="s13-note-card">
+        <div>
+          <div class="s13-note-kicker">Верхняя половина</div>
+          <h3>Логика экранов 1–8</h3>
+        </div>
+        <div class="s13-points">
+          <div class="s13-pt"><b>01</b><span>Первый экран: оффер «0&nbsp;₽ взнос», 6&nbsp;якорей и&nbsp;кнопка заявки.</span></div>
+          <div class="s13-pt"><b>02</b><span>Сразу под видео — 4&nbsp;метрики, 3&nbsp;реальных спота с&nbsp;прибылью и&nbsp;лид-магнит P&amp;L.</span></div>
+          <div class="s13-pt"><b>03</b><span>Карта РФ, слайдер экосистемы (Blue Hawaii Roast™) и&nbsp;галерея интерьеров.</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 14: ВАЙРФРЕЙМ ДЕСКТОПА (ПР4), ЧАСТЬ 2 ===================== -->
+<section class="slide s13 s14" id="sl14">
+  <svg class="s13-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s14BgTone" x1="0" y1="180" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA" stop-opacity="0.35"/>
+        <stop offset="45%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s14WaveLight" x1="0" y1="0" x2="1920" y2="210" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s14WaveShade" x1="0" y1="0" x2="1920" y2="260" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <clipPath id="s14DeepClip">
+        <path d="M 0 0 L 1920 0 L 1920 208 C 1580 236, 1290 194, 960 218 C 620 242, 320 198, 0 224 Z"/>
+      </clipPath>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#s14BgTone)"/>
+    <path d="M 0 0 L 1920 0 L 1920 228 C 1572 254, 1280 214, 950 236 C 610 258, 310 216, 0 244 Z" fill="url(#s14WaveLight)"/>
+    <g clip-path="url(#s14DeepClip)">
+      <rect x="0" y="0" width="1920" height="260" fill="#5D483A"/>
+      <rect x="0" y="0" width="1920" height="260" fill="url(#s14WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s11-head">
+    <div class="s11-head-left">
+      <div class="s11-brand">
+        <img src="assets/logo.svg" alt="Surf Coffee®">
+        <span>Surf Coffee®</span>
+      </div>
+      <h2 class="s11-title">Вайрфрейм десктопа (2/2)</h2>
+    </div>
+  </div>
+
+  <div class="s13-body">
+    <div class="s13-row-top">
+      <figure class="s13-shot">
+        <div class="s13-frame"><img src="assets/pres/wf-d6.jpg" alt="Как стать партнёром"></div>
+        <figcaption class="s13-cap"><b>9. Как стать партнёром</b><span>10&nbsp;шагов, таймлайн</span></figcaption>
+      </figure>
+      <figure class="s13-shot">
+        <div class="s13-frame"><img src="assets/pres/wf-d7.jpg" alt="Ценности"></div>
+        <figcaption class="s13-cap"><b>10. Ценности</b><span>5&nbsp;колонок, «Делай…»</span></figcaption>
+      </figure>
+      <figure class="s13-shot">
+        <div class="s13-frame"><img src="assets/pres/wf-d8.jpg" alt="Отзывы и коллаборации"></div>
+        <figcaption class="s13-cap"><b>11. Отзывы и бренды</b><span>карусель без стрелок</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="s14-row-bot">
+      <figure class="s13-shot">
+        <div class="s14-frame-sq"><img src="assets/pres/wf-d9.jpg" alt="Команда франчайзинга"></div>
+        <figcaption class="s13-cap"><b>12. Команда</b><span>бесконечная карусель</span></figcaption>
+      </figure>
+      <figure class="s13-shot">
+        <div class="s14-frame-sq s14-frame-top"><img src="assets/pres/wf-d10.jpg" alt="Форма заявки и подвал"></div>
+        <figcaption class="s13-cap"><b>13–14. Форма и подвал</b><span>2&nbsp;колонки</span></figcaption>
+      </figure>
+      <figure class="s13-shot">
+        <div class="s14-frame-sq"><img src="assets/pres/wf-popup.jpg" alt="Окно Заявка отправлена" style="object-position: center center; transform: scale(1.45);"></div>
+        <figcaption class="s13-cap"><b>Pop-up</b><span>ответ</span></figcaption>
+      </figure>
+      <figure class="s13-shot">
+        <div class="s14-frame-sq"><img src="assets/pres/wf-cookie.jpg" alt="Баннер cookie"></div>
+        <figcaption class="s13-cap"><b>Cookie</b><span>баннер</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 15: МОБИЛЬНЫЙ ВАЙРФРЕЙМ (ПР5, 390 px) ===================== -->
+<section class="slide s15" id="sl15">
+  <svg class="s15-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s15BgTone" x1="0" y1="180" x2="1920" y2="820" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA" stop-opacity="0.35"/>
+        <stop offset="48%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s15WaveLightTop" x1="0" y1="0" x2="1920" y2="210" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s15WaveShadeTop" x1="0" y1="0" x2="1920" y2="200" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <linearGradient id="s15WaveLightBot" x1="0" y1="780" x2="1920" y2="900" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s15WaveShadeBot" x1="0" y1="810" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.46"/>
+      </linearGradient>
+      <clipPath id="s15TopClip">
+        <path d="M 0 0 L 1920 0 L 1920 208 C 1580 236, 1290 194, 960 218 C 620 242, 320 198, 0 224 Z"/>
+      </clipPath>
+      <clipPath id="s15BotClip">
+        <path d="M 0 870 C 360 844, 720 886, 1080 862 C 1420 840, 1680 876, 1920 854 L 1920 1080 L 0 1080 Z"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1920" height="1080" fill="url(#s15BgTone)"/>
+
+    <path d="M 0 0 L 1920 0 L 1920 228 C 1572 254, 1280 214, 950 236 C 610 258, 310 216, 0 244 Z" fill="url(#s15WaveLightTop)"/>
+    <g clip-path="url(#s15TopClip)">
+      <rect x="0" y="0" width="1920" height="260" fill="#5D483A"/>
+      <rect x="0" y="0" width="1920" height="260" fill="url(#s15WaveShadeTop)"/>
+    </g>
+
+    <path d="M 0 846 C 350 820, 710 862, 1070 838 C 1410 816, 1672 852, 1920 830 L 1920 1080 L 0 1080 Z" fill="url(#s15WaveLightBot)"/>
+    <g clip-path="url(#s15BotClip)">
+      <rect x="0" y="760" width="1920" height="320" fill="#5D483A"/>
+      <rect x="0" y="760" width="1920" height="320" fill="url(#s15WaveShadeBot)"/>
+    </g>
+  </svg>
+
+  <div class="s11-head">
+    <div class="s11-head-left">
+      <div class="s11-brand">
+        <img src="assets/logo.svg" alt="Surf Coffee®">
+        <span>Surf Coffee®</span>
+      </div>
+      <h2 class="s11-title">Мобильный вайрфрейм</h2>
+    </div>
+  </div>
+
+  <div class="s15-row">
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/wf-m1.jpg" alt="Первый экран"></div>
+      <figcaption class="s15-cap"><b>1–2. Первый экран</b><span>оффер и&nbsp;меню</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/wf-m2.jpg" alt="Цифры и споты"></div>
+      <figcaption class="s15-cap"><b>3. Цифры и споты</b><span>верт. стек 3&nbsp;шт.</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/wf-m3.jpg" alt="Карта присутствия"></div>
+      <figcaption class="s15-cap"><b>4. Карта РФ</b><span>чистые метки</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/wf-m4.jpg" alt="Ценности"></div>
+      <figcaption class="s15-cap"><b>10. Ценности</b><span>«Делай то…»</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/wf-m5.jpg" alt="Отзывы и бренды"></div>
+      <figcaption class="s15-cap"><b>11. Отзывы</b><span>карусель без стрелок</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/wf-m6.jpg" alt="Команда"></div>
+      <figcaption class="s15-cap"><b>12. Команда</b><span>карусель без стрелок</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/wf-m7.jpg" alt="Форма заявки"></div>
+      <figcaption class="s15-cap"><b>13–14. Форма</b><span>и&nbsp;подвал</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/wf-m8.jpg" alt="Бургер-меню"></div>
+      <figcaption class="s15-cap"><b>Бургер-меню</b><span>6&nbsp;якорей и&nbsp;CTA</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="s15-foot">
+    <div class="s15-out">
+      <h3>Стек из 3 спотов</h3>
+      <p>Все кейсы читаются сверху вниз<br>без&nbsp;горизонтального скролла.</p>
+    </div>
+    <div class="s15-out">
+      <h3>Чистая карта РФ</h3>
+      <p>Статусы видны сразу по&nbsp;цвету<br>региона без&nbsp;лишних списков.</p>
+    </div>
+    <div class="s15-out">
+      <h3>Живые карусели</h3>
+      <p>Центральная карточка в&nbsp;фокусе,<br>соседи видны с&nbsp;обоих краёв.</p>
+    </div>
+    <div class="s15-out">
+      <h3>Нормы мобилки</h3>
+      <p>Шрифты от&nbsp;12&nbsp;px, тач-зоны<br>кнопок и&nbsp;меню от&nbsp;44&nbsp;px.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 16: ДИЗАЙН-СИСТЕМА ПР6 ===================== -->
+<section class="slide s16" id="sl16">
+  <svg class="s16-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s16BgTone" x1="0" y1="0" x2="1920" y2="620" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA" stop-opacity="0.55"/>
+        <stop offset="52%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s16WaveLight" x1="0" y1="540" x2="1920" y2="670" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s16WaveShade" x1="0" y1="580" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.46"/>
+      </linearGradient>
+      <clipPath id="s16DeepClip">
+        <path d="M 0 656 C 360 622, 720 676, 1080 648 C 1420 622, 1680 664, 1920 634 L 1920 1080 L 0 1080 Z"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1920" height="1080" fill="url(#s16BgTone)"/>
+
+    <path d="M 0 626 C 350 592, 710 648, 1070 618 C 1410 590, 1672 636, 1920 604 L 1920 1080 L 0 1080 Z" fill="url(#s16WaveLight)"/>
+    <g clip-path="url(#s16DeepClip)">
+      <rect x="0" y="530" width="1920" height="550" fill="#5D483A"/>
+      <rect x="0" y="530" width="1920" height="550" fill="url(#s16WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s16-top">
+    <div class="s1-brand">
+      <img src="assets/logo-brand.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <div class="s16-title-row">
+      <h2 class="s16-title">Дизайн-<em>система</em></h2>
+    </div>
+
+    <div class="s16-swatches">
+      <div class="s16-swatch brand">
+        <div class="s16-hex">#5D483A</div>
+        <div>
+          <div class="s16-sw-name">Кофейный</div>
+          <div class="s16-sw-role">Ключевые секции, CTA, карта и&nbsp;таймлайн</div>
+        </div>
+      </div>
+
+      <div class="s16-swatch tint">
+        <div class="s16-hex">#F4EFEA</div>
+        <div>
+          <div class="s16-sw-name">Воздушный</div>
+          <div class="s16-sw-role">Карточки спотов, экосистема и&nbsp;команда</div>
+        </div>
+      </div>
+
+      <div class="s16-swatch white">
+        <div class="s16-hex">#FFFFFF</div>
+        <div>
+          <div class="s16-sw-name">Чистый белый</div>
+          <div class="s16-sw-role">Базовые секции и&nbsp;текст на&nbsp;кофейном</div>
+        </div>
+      </div>
+
+      <div class="s16-swatch black">
+        <div class="s16-hex">#000000</div>
+        <div>
+          <div class="s16-sw-name">Чистый чёрный</div>
+          <div class="s16-sw-role">Типографика на&nbsp;светлом и&nbsp;бежевом</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s16-bot">
+    <div>
+      <div class="s16-bkicker">Типографика ПР6</div>
+      <div class="s16-fonts">
+        <div class="s16-font-row">
+          <div class="s16-aa-serif">Аа</div>
+          <div class="s16-font-info">
+            <b>Prata — заголовки и цифры</b>
+            <p>Десктоп: H1 64/68, H2 58/64, H3 32/38&nbsp;px.<br>Мобилка: H1 36/40, H2 30/34, H3 22/28&nbsp;px.</p>
+          </div>
+        </div>
+        <div class="s16-font-row">
+          <div class="s16-aa-sans">Аа</div>
+          <div class="s16-font-info">
+            <b>Manrope — основной набор и UI</b>
+            <p>Десктоп: 16–24&nbsp;px, начертания 400–700.<br>Мобилка: 12–18&nbsp;px, кнопки от&nbsp;44&nbsp;px.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="s16-bkicker">Компоненты и стандарты</div>
+      <div class="s16-ui-btns">
+        <span class="s16-btn-fill">Стать партнёром</span>
+        <span class="s16-btn-out">Получить P&amp;L</span>
+      </div>
+      <div class="s16-tokens">
+        <div class="s16-tok"><b>2 px</b><span>единая толщина обводок и&nbsp;иконок</span></div>
+        <div class="s16-tok"><b>20 / 40</b><span>радиусы карточек (16 / 24 мобилка)</span></div>
+        <div class="s16-tok"><b>sepia .05</b><span>единый тёплый фильтр всех 23&nbsp;кадров</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 17: ЕДИНАЯ ФОТОСИСТЕМА (23 кадра ПР6) ===================== -->
+<section class="slide s17" id="sl17">
+  <svg class="s17-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s17BgTone" x1="0" y1="180" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA" stop-opacity="0.35"/>
+        <stop offset="45%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s17WaveLight" x1="0" y1="0" x2="1920" y2="210" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s17WaveShade" x1="0" y1="0" x2="1920" y2="260" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <clipPath id="s17DeepClip">
+        <path d="M 0 0 L 1920 0 L 1920 208 C 1580 236, 1290 194, 960 218 C 620 242, 320 198, 0 224 Z"/>
+      </clipPath>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#s17BgTone)"/>
+    <path d="M 0 0 L 1920 0 L 1920 228 C 1572 254, 1280 214, 950 236 C 610 258, 310 216, 0 244 Z" fill="url(#s17WaveLight)"/>
+    <g clip-path="url(#s17DeepClip)">
+      <rect x="0" y="0" width="1920" height="260" fill="#5D483A"/>
+      <rect x="0" y="0" width="1920" height="260" fill="url(#s17WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s11-head">
+    <div class="s11-head-left">
+      <div class="s11-brand">
+        <img src="assets/logo.svg" alt="Surf Coffee®">
+        <span>Surf Coffee®</span>
+      </div>
+      <h2 class="s11-title">Единая фотосистема</h2>
+    </div>
+  </div>
+
+  <div class="s17-grid">
+    <div class="s17-tile"><img src="assets/hero-poster.jpg" alt="Постер первого экрана"></div>
+    <div class="s17-tile"><img src="assets/spot-msk.jpg" alt="Спот Москва"></div>
+    <div class="s17-tile"><img src="assets/spot-spb.jpg" alt="Спот Санкт-Петербург"></div>
+    <div class="s17-tile"><img src="assets/spot-ekb.jpg" alt="Спот Екатеринбург"></div>
+    <div class="s17-tile"><img src="assets/eco-1.jpg" alt="Экосистема"></div>
+    <div class="s17-tile"><img src="assets/values-team.jpg" alt="Ценности"></div>
+
+    <div class="s17-tile"><img src="assets/gal-1.jpg" alt="Галерея 1"></div>
+    <div class="s17-tile"><img src="assets/gal-2.jpg" alt="Галерея 2"></div>
+    <div class="s17-tile"><img src="assets/gal-3.jpg" alt="Галерея 3"></div>
+    <div class="s17-tile"><img src="assets/gal-4.jpg" alt="Галерея 4"></div>
+    <div class="s17-tile"><img src="assets/gal-5.jpg" alt="Галерея 5"></div>
+    <div class="s17-tile"><img src="assets/rev-1.jpg" alt="Отзыв 1"></div>
+
+    <div class="s17-tile"><img src="assets/rev-2.jpg" alt="Отзыв 2"></div>
+    <div class="s17-tile"><img src="assets/rev-3.jpg" alt="Отзыв 3"></div>
+    <div class="s17-tile"><img src="assets/rev-4.jpg" alt="Отзыв 4"></div>
+    <div class="s17-tile"><img src="assets/rev-5.jpg" alt="Отзыв 5"></div>
+    <div class="s17-tile portrait"><img src="assets/team-1.jpg" alt="Команда 1"></div>
+    <div class="s17-tile portrait"><img src="assets/team-2.jpg" alt="Команда 2"></div>
+
+    <div class="s17-tile portrait"><img src="assets/team-3.jpg" alt="Команда 3"></div>
+    <div class="s17-tile portrait"><img src="assets/team-4.jpg" alt="Команда 4"></div>
+    <div class="s17-tile portrait"><img src="assets/team-5.jpg" alt="Команда 5"></div>
+    <div class="s17-tile portrait"><img src="assets/team-6.jpg" alt="Команда 6"></div>
+    <div class="s17-tile portrait"><img src="assets/team-7.jpg" alt="Команда 7"></div>
+    <div class="s17-tile spec">
+      <div class="s17-spec-k">Единый фильтр</div>
+      <div class="s17-spec-num">23 кадра</div>
+      <div class="s17-spec-vals">brightness .96, contrast 1.03<br>saturate .96, sepia .05</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 18: ФИНАЛЬНЫЙ ДЕСКТОП ПР6 (1/3) ===================== -->
+<section class="slide s-fin s18" id="sl18">
+  <svg class="s-fin-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s18BgTone" x1="0" y1="180" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA" stop-opacity="0.35"/>
+        <stop offset="45%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s18WaveLight" x1="0" y1="0" x2="1920" y2="210" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s18WaveShade" x1="0" y1="0" x2="1920" y2="260" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <clipPath id="s18DeepClip">
+        <path d="M 0 0 L 1920 0 L 1920 208 C 1580 236, 1290 194, 960 218 C 620 242, 320 198, 0 224 Z"/>
+      </clipPath>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#s18BgTone)"/>
+    <path d="M 0 0 L 1920 0 L 1920 228 C 1572 254, 1280 214, 950 236 C 610 258, 310 216, 0 244 Z" fill="url(#s18WaveLight)"/>
+    <g clip-path="url(#s18DeepClip)">
+      <rect x="0" y="0" width="1920" height="260" fill="#5D483A"/>
+      <rect x="0" y="0" width="1920" height="260" fill="url(#s18WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s11-head">
+    <div class="s11-head-left">
+      <div class="s11-brand">
+        <img src="assets/logo.svg" alt="Surf Coffee®">
+        <span>Surf Coffee®</span>
+      </div>
+      <h2 class="s11-title">Финальный десктоп (1/3)</h2>
+    </div>
+  </div>
+
+  <div class="s-fin-body">
+    <div class="s-fin-grid">
+      <figure class="s-fin-shot">
+        <div class="s-fin-frame"><img src="assets/pres/final-d1.jpg" alt="Первый экран ПР6"></div>
+        <figcaption class="s13-cap"><b>1–2. Шапка и первый экран</b><span>видео и&nbsp;оффер 0&nbsp;₽</span></figcaption>
+      </figure>
+      <figure class="s-fin-shot">
+        <div class="s-fin-frame"><img src="assets/pres/final-d2.jpg" alt="Цифры и споты ПР6"></div>
+        <figcaption class="s13-cap"><b>3. Цифры и споты</b><span>4&nbsp;метрики и&nbsp;3&nbsp;кейса</span></figcaption>
+      </figure>
+      <figure class="s-fin-shot">
+        <div class="s-fin-frame"><img src="assets/pres/final-d3.jpg" alt="Карта присутствия ПР6"></div>
+        <figcaption class="s13-cap"><b>4. Карта присутствия</b><span>300+ спотов, статусы</span></figcaption>
+      </figure>
+      <figure class="s-fin-shot">
+        <div class="s-fin-frame"><img src="assets/pres/final-d4.jpg" alt="Экосистема ПР6"></div>
+        <figcaption class="s13-cap"><b>6. Экосистема</b><span>Blue Hawaii Roast™</span></figcaption>
+      </figure>
+    </div>
+
+    <aside class="s-fin-note">
+      <div>
+        <div class="s13-note-kicker">ПР6, экраны 1–6</div>
+        <h3>Выгода и факты с&nbsp;первого экрана</h3>
+      </div>
+      <div class="s-fin-pts">
+        <div class="s-fin-pt"><b>01</b><span>Фоновое видео, антиква Prata,<br>оффер «0&nbsp;₽» и&nbsp;кнопка заявки.</span></div>
+        <div class="s-fin-pt"><b>02</b><span>Сразу под видео — 4&nbsp;цифры сети, 3&nbsp;реальных спота и&nbsp;запрос P&amp;L.</span></div>
+        <div class="s-fin-pt"><b>03</b><span>Векторная карта России со&nbsp;статусами регионов и&nbsp;слайдер экосистемы.</span></div>
+      </div>
+      <div class="s-fin-foot">Синхрон с&nbsp;ПР4: сетка 1280&nbsp;px, 12&nbsp;колонок и&nbsp;строго 4&nbsp;цвета.</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 19: ФИНАЛЬНЫЙ ДЕСКТОП ПР6 (2/3) ===================== -->
+<section class="slide s-fin s19" id="sl19">
+  <svg class="s-fin-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s19BgTone" x1="0" y1="180" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA" stop-opacity="0.35"/>
+        <stop offset="45%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s19WaveLight" x1="0" y1="0" x2="1920" y2="210" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s19WaveShade" x1="0" y1="0" x2="1920" y2="260" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <clipPath id="s19DeepClip">
+        <path d="M 0 0 L 1920 0 L 1920 208 C 1580 236, 1290 194, 960 218 C 620 242, 320 198, 0 224 Z"/>
+      </clipPath>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#s19BgTone)"/>
+    <path d="M 0 0 L 1920 0 L 1920 228 C 1572 254, 1280 214, 950 236 C 610 258, 310 216, 0 244 Z" fill="url(#s19WaveLight)"/>
+    <g clip-path="url(#s19DeepClip)">
+      <rect x="0" y="0" width="1920" height="260" fill="#5D483A"/>
+      <rect x="0" y="0" width="1920" height="260" fill="url(#s19WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s11-head">
+    <div class="s11-head-left">
+      <div class="s11-brand">
+        <img src="assets/logo.svg" alt="Surf Coffee®">
+        <span>Surf Coffee®</span>
+      </div>
+      <h2 class="s11-title">Финальный десктоп (2/3)</h2>
+    </div>
+  </div>
+
+  <div class="s-fin-body">
+    <div class="s-fin-grid">
+      <figure class="s-fin-shot">
+        <div class="s-fin-frame"><img src="assets/pres/final-d5.jpg" alt="Галерея спотов ПР6"></div>
+        <figcaption class="s13-cap"><b>8. Галерея спотов</b><span>полный экран, 5&nbsp;фото</span></figcaption>
+      </figure>
+      <figure class="s-fin-shot">
+        <div class="s-fin-frame"><img src="assets/pres/final-d6.jpg" alt="10 шагов открытия ПР6"></div>
+        <figcaption class="s13-cap"><b>9. Как стать партнёром</b><span>горизонтальный таймлайн</span></figcaption>
+      </figure>
+      <figure class="s-fin-shot">
+        <div class="s-fin-frame"><img src="assets/pres/final-d7.jpg" alt="Ценности ПР6"></div>
+        <figcaption class="s13-cap"><b>10. Ценности</b><span>«Делай то, что любишь»</span></figcaption>
+      </figure>
+      <figure class="s-fin-shot">
+        <div class="s-fin-frame"><img src="assets/pres/final-d8.jpg" alt="Отзывы и коллаборации ПР6"></div>
+        <figcaption class="s13-cap"><b>11. Отзывы и бренды</b><span>бесконечная карусель</span></figcaption>
+      </figure>
+    </div>
+
+    <aside class="s-fin-note">
+      <div>
+        <div class="s13-note-kicker">ПР6, экраны 8–11</div>
+        <h3>Атмосфера, путь и&nbsp;доверие</h3>
+      </div>
+      <div class="s-fin-pts">
+        <div class="s-fin-pt"><b>01</b><span>Галерея на&nbsp;весь экран с&nbsp;миниатюрами и&nbsp;подписями адресов спотов.</span></div>
+        <div class="s-fin-pt"><b>02</b><span>10&nbsp;шагов со&nbsp;сроками снимают<br>страх неизвестности на&nbsp;старте.</span></div>
+        <div class="s-fin-pt"><b>03</b><span>Ценности на&nbsp;5&nbsp;колонок и&nbsp;живые<br>отзывы без лишних стрелок.</span></div>
+      </div>
+      <div class="s-fin-foot">Все кадры приведены к&nbsp;общему тёплому фильтру (sepia .05).</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 20: ФИНАЛЬНЫЙ ДЕСКТОП ПР6 (3/3) ===================== -->
+<section class="slide s-fin s20" id="sl20">
+  <svg class="s-fin-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s20BgTone" x1="0" y1="180" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA" stop-opacity="0.35"/>
+        <stop offset="45%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s20WaveLight" x1="0" y1="0" x2="1920" y2="210" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s20WaveShade" x1="0" y1="0" x2="1920" y2="260" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <clipPath id="s20DeepClip">
+        <path d="M 0 0 L 1920 0 L 1920 208 C 1580 236, 1290 194, 960 218 C 620 242, 320 198, 0 224 Z"/>
+      </clipPath>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#s20BgTone)"/>
+    <path d="M 0 0 L 1920 0 L 1920 228 C 1572 254, 1280 214, 950 236 C 610 258, 310 216, 0 244 Z" fill="url(#s20WaveLight)"/>
+    <g clip-path="url(#s20DeepClip)">
+      <rect x="0" y="0" width="1920" height="260" fill="#5D483A"/>
+      <rect x="0" y="0" width="1920" height="260" fill="url(#s20WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s11-head">
+    <div class="s11-head-left">
+      <div class="s11-brand">
+        <img src="assets/logo.svg" alt="Surf Coffee®">
+        <span>Surf Coffee®</span>
+      </div>
+      <h2 class="s11-title">Финальный десктоп (3/3)</h2>
+    </div>
+  </div>
+
+  <div class="s-fin-body">
+    <div class="s-fin-grid">
+      <figure class="s-fin-shot">
+        <div class="s-fin-frame"><img src="assets/pres/final-d9.jpg" alt="Команда франчайзинга ПР6"></div>
+        <figcaption class="s13-cap"><b>12. Команда</b><span>7&nbsp;портретов в&nbsp;одном тоне</span></figcaption>
+      </figure>
+      <figure class="s-fin-shot">
+        <div class="s-fin-frame"><img src="assets/pres/final-d10.jpg" alt="Форма заявки и подвал ПР6"></div>
+        <figcaption class="s13-cap"><b>13–14. Форма и подвал</b><span>2&nbsp;колонки, юр.&nbsp;блок</span></figcaption>
+      </figure>
+      <figure class="s-fin-shot">
+        <div class="s-fin-frame"><img src="assets/pres/final-popup.jpg" alt="Окно Заявка отправлена ПР6" style="object-position: center center; transform: scale(1.45);"></div>
+        <figcaption class="s13-cap"><b>Pop-up</b><span>«Заявка отправлена»</span></figcaption>
+      </figure>
+      <figure class="s-fin-shot">
+        <div class="s-fin-frame"><img src="assets/pres/final-cookie.jpg" alt="Баннер cookie ПР6" style="object-position: center center;"></div>
+        <figcaption class="s13-cap"><b>Cookie</b><span>лаконичный баннер</span></figcaption>
+      </figure>
+    </div>
+
+    <aside class="s-fin-note">
+      <div>
+        <div class="s13-note-kicker">ПР6, экраны 12–14</div>
+        <h3>Команда и&nbsp;заявка</h3>
+      </div>
+      <div class="s-fin-pts">
+        <div class="s-fin-pt"><b>01</b><span>Семь студийных портретов в&nbsp;общем тёплом тоне вызывают доверие.</span></div>
+        <div class="s-fin-pt"><b>02</b><span>Форма в&nbsp;2&nbsp;колонки, подвал с&nbsp;якорями и&nbsp;реквизитами юр.&nbsp;лица.</span></div>
+        <div class="s-fin-pt"><b>03</b><span>Служебные состояния: pop-up ответа и&nbsp;баннер cookie в&nbsp;4&nbsp;цветах.</span></div>
+      </div>
+      <div class="s-fin-foot">Десктопная версия ПР6 целиком: 14&nbsp;секций и&nbsp;2&nbsp;окна.</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 21: ФИНАЛЬНАЯ МОБИЛКА ПР6 (390 px) ===================== -->
+<section class="slide s15 s21" id="sl21">
+  <svg class="s15-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s21BgTone" x1="0" y1="180" x2="1920" y2="820" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA" stop-opacity="0.35"/>
+        <stop offset="48%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s21WaveLightTop" x1="0" y1="0" x2="1920" y2="210" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s21WaveShadeTop" x1="0" y1="0" x2="1920" y2="200" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+      </linearGradient>
+      <linearGradient id="s21WaveLightBot" x1="0" y1="780" x2="1920" y2="900" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="50%" stop-color="#5D483A" stop-opacity="0.86"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s21WaveShadeBot" x1="0" y1="810" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+        <stop offset="55%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.46"/>
+      </linearGradient>
+      <clipPath id="s21TopClip">
+        <path d="M 0 0 L 1920 0 L 1920 208 C 1580 236, 1290 194, 960 218 C 620 242, 320 198, 0 224 Z"/>
+      </clipPath>
+      <clipPath id="s21BotClip">
+        <path d="M 0 870 C 360 844, 720 886, 1080 862 C 1420 840, 1680 876, 1920 854 L 1920 1080 L 0 1080 Z"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1920" height="1080" fill="url(#s21BgTone)"/>
+
+    <path d="M 0 0 L 1920 0 L 1920 228 C 1572 254, 1280 214, 950 236 C 610 258, 310 216, 0 244 Z" fill="url(#s21WaveLightTop)"/>
+    <g clip-path="url(#s21TopClip)">
+      <rect x="0" y="0" width="1920" height="260" fill="#5D483A"/>
+      <rect x="0" y="0" width="1920" height="260" fill="url(#s21WaveShadeTop)"/>
+    </g>
+
+    <path d="M 0 846 C 350 820, 710 862, 1070 838 C 1410 816, 1672 852, 1920 830 L 1920 1080 L 0 1080 Z" fill="url(#s21WaveLightBot)"/>
+    <g clip-path="url(#s21BotClip)">
+      <rect x="0" y="760" width="1920" height="320" fill="#5D483A"/>
+      <rect x="0" y="760" width="1920" height="320" fill="url(#s21WaveShadeBot)"/>
+    </g>
+  </svg>
+
+  <div class="s11-head">
+    <div class="s11-head-left">
+      <div class="s11-brand">
+        <img src="assets/logo.svg" alt="Surf Coffee®">
+        <span>Surf Coffee®</span>
+      </div>
+      <h2 class="s11-title">Финальная мобилка</h2>
+    </div>
+  </div>
+
+  <div class="s15-row">
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/final-m1.jpg" alt="Первый экран мобилка ПР6"></div>
+      <figcaption class="s15-cap"><b>1–2. Первый экран</b><span>видео и&nbsp;оффер</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/final-m2.jpg" alt="Цифры и споты мобилка ПР6"></div>
+      <figcaption class="s15-cap"><b>3. Цифры и споты</b><span>стек 3&nbsp;карточек</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/final-m3.jpg" alt="Карта РФ мобилка ПР6"></div>
+      <figcaption class="s15-cap"><b>4. Карта РФ</b><span>чистые метки</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/final-m4.jpg" alt="Ценности мобилка ПР6"></div>
+      <figcaption class="s15-cap"><b>10. Ценности</b><span>«Делай то…»</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/final-m5.jpg" alt="Отзывы мобилка ПР6"></div>
+      <figcaption class="s15-cap"><b>11. Отзывы</b><span>беск. карусель</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/final-m6.jpg" alt="Команда мобилка ПР6"></div>
+      <figcaption class="s15-cap"><b>12. Команда</b><span>беск. карусель</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/final-m7.jpg" alt="Форма мобилка ПР6"></div>
+      <figcaption class="s15-cap"><b>13–14. Форма</b><span>и&nbsp;подвал</span></figcaption>
+    </figure>
+    <figure class="s15-phone">
+      <div class="s15-screen"><img src="assets/pres/final-m8.jpg" alt="Бургер-меню мобилка ПР6"></div>
+      <figcaption class="s15-cap"><b>Бургер-меню</b><span>6&nbsp;якорей и&nbsp;CTA</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="s15-foot">
+    <div class="s15-out">
+      <h3>Полный стек спотов</h3>
+      <p>Три реальных кейса читаются<br>подряд без свайпа в&nbsp;сторону.</p>
+    </div>
+    <div class="s15-out">
+      <h3>Карусели без стрелок</h3>
+      <p>Центральный кадр в&nbsp;фокусе,<br>соседние карточки видны по&nbsp;краям.</p>
+    </div>
+    <div class="s15-out">
+      <h3>Чистое меню</h3>
+      <p>6&nbsp;якорей в&nbsp;Prata, почта<br>и&nbsp;кнопка заявки снизу.</p>
+    </div>
+    <div class="s15-out">
+      <h3>Адаптив 390 px</h3>
+      <p>Сетка 8&nbsp;колонок, кегль от&nbsp;12&nbsp;px,<br>единые 4&nbsp;цвета с&nbsp;десктопом.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЛАЙД 22: ИТОГИ ПРОЕКТА ===================== -->
+<section class="slide s22" id="sl22">
+  <svg class="s22-wave" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="s22BgTone" x1="0" y1="0" x2="1280" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F4EFEA"/>
+        <stop offset="56%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="s22WaveLight" x1="1120" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5D483A" stop-opacity="0.72"/>
+        <stop offset="52%" stop-color="#5D483A" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#5D483A" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="s22WaveShade" x1="1160" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+        <stop offset="52%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.46"/>
+      </linearGradient>
+      <clipPath id="s22DeepClip">
+        <path d="M 1196 0
+                 C 1136 204, 1218 402, 1178 608
+                 C 1144 786, 1206 942, 1164 1080
+                 L 1920 1080 L 1920 0 Z"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1920" height="1080" fill="url(#s22BgTone)"/>
+
+    <path d="M 1158 0
+             C 1094 196, 1178 394, 1138 602
+             C 1104 784, 1166 940, 1122 1080
+             L 1920 1080 L 1920 0 Z"
+          fill="url(#s22WaveLight)"/>
+
+    <g clip-path="url(#s22DeepClip)">
+      <rect x="1080" y="0" width="840" height="1080" fill="#5D483A"/>
+      <rect x="1080" y="0" width="840" height="1080" fill="url(#s22WaveShade)"/>
+    </g>
+  </svg>
+
+  <div class="s22-left">
+    <div class="s1-brand">
+      <img src="assets/logo-brand.svg" alt="Surf Coffee®">
+      <span>Surf Coffee®</span>
+    </div>
+
+    <div>
+      <h2 class="s22-title">Результат<br><em>проекта</em></h2>
+      <p class="s22-sub">От&nbsp;анализа конкурентов до&nbsp;адаптивного лендинга франшизы с&nbsp;единой дизайн-системой</p>
+    </div>
+
+    <div class="s22-kpis">
+      <div class="s22-kpi">
+        <b>8 из 8</b>
+        <span>критериев сравнения (было&nbsp;1 в&nbsp;ПР2)</span>
+      </div>
+      <div class="s22-kpi">
+        <b>4 цвета</b>
+        <span>и&nbsp;обводки строго 2&nbsp;px по&nbsp;всей системе</span>
+      </div>
+      <div class="s22-kpi">
+        <b>23 кадра</b>
+        <span>в&nbsp;едином тёплом тоне (sepia&nbsp;.05)</span>
+      </div>
+      <div class="s22-kpi">
+        <b>2 версии</b>
+        <span>десктоп 1920&nbsp;px и&nbsp;мобилка 390&nbsp;px</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="s22-right">
+    <div class="s22-rkicker">Четыре этапа работы</div>
+
+    <div class="s22-stage">
+      <b>ПР2 — Исследование</b>
+      <p>Аудит старого сайта, 2&nbsp;персоны, 6&nbsp;JTBD и&nbsp;разбор 7&nbsp;конкурентов.</p>
+    </div>
+    <div class="s22-stage">
+      <b>ПР3 — Архитектура</b>
+      <p>Дерево 3&nbsp;уровней ИА: 14&nbsp;секций, 6&nbsp;якорей меню и&nbsp;2&nbsp;окна.</p>
+    </div>
+    <div class="s22-stage">
+      <b>ПР4–5 — Вайрфреймы</b>
+      <p>Сетки 12 и&nbsp;8&nbsp;колонок, принципы гештальта и&nbsp;синхрон с&nbsp;ПР6.</p>
+    </div>
+    <div class="s22-stage">
+      <b>ПР6 — Финальный дизайн</b>
+      <p>Пара Prata + Manrope, 4&nbsp;цвета, адаптив и&nbsp;эта презентация.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  const deck = document.getElementById('deck');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const countEl = document.getElementById('pptCount');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnMode = document.getElementById('btnMode');
+  const btnFs = document.getElementById('btnFs');
+  const PRINT = new URLSearchParams(location.search).has('print');
+
+  let presentMode = !PRINT;
+  let idx = 0;
+  let idleTimer = null;
+
+  if (PRINT) {
+    document.documentElement.classList.add('print');
+    document.body.classList.remove('present-mode');
+  }
+
+  function parseHash() {
+    const m = location.hash.match(/^#sl(\d+)$/);
+    if (m) {
+      const n = parseInt(m[1], 10) - 1;
+      if (n >= 0 && n < slides.length) return n;
+    }
+    return 0;
+  }
+
+  function show(i, updateHash = true) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('is-active', k === idx));
+    countEl.textContent = `${idx + 1} / ${slides.length}`;
+    btnPrev.disabled = idx === 0;
+    btnNext.disabled = idx === slides.length - 1;
+    if (updateHash && !PRINT) history.replaceState(null, '', `#sl${idx + 1}`);
+    if (!presentMode && slides[idx]) slides[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function fit() {
+    if (PRINT) { deck.style.transform = ''; deck.style.zoom = 1; return; }
+    if (presentMode) {
+      deck.style.zoom = 1;
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      deck.style.transform = `scale(${scale})`;
+    } else {
+      deck.style.transform = '';
+      deck.style.zoom = Math.min(1, (window.innerWidth - 48) / 1920);
+    }
+  }
+
+  function setMode(isPresent) {
+    presentMode = isPresent;
+    document.body.classList.toggle('present-mode', presentMode);
+    fit();
+    show(idx, false);
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  function wakeBar() {
+    document.body.classList.remove('idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => document.body.classList.add('idle'), 2400);
+  }
+
+  btnPrev.addEventListener('click', () => show(idx - 1));
+  btnNext.addEventListener('click', () => show(idx + 1));
+  btnMode.addEventListener('click', () => setMode(!presentMode));
+  btnFs.addEventListener('click', toggleFullscreen);
+
+  addEventListener('keydown', e => {
+    if (PRINT) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(idx + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(idx - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggleFullscreen(); }
+    else if (e.key.toLowerCase() === 'g') { e.preventDefault(); setMode(!presentMode); }
+  });
+
+  addEventListener('mousemove', wakeBar);
+  addEventListener('resize', fit);
+  addEventListener('fullscreenchange', fit);
+  addEventListener('hashchange', () => show(parseHash(), false));
+
+  show(parseHash(), false);
+  fit();
+  wakeBar();
+</script>
+</body>
+</html>
