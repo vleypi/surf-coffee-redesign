@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="surf coffee redesign" width="100%">
+  <img src="docs/banner.svg" alt="Surf Coffee" width="100%">
 </p>
 
 # surf coffee redesign
