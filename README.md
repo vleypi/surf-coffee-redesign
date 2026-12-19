@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Surf Coffee" width="100%">
+  <img src="docs/cover.svg" alt="Surf Coffee" width="100%">
 </p>
 
 # surf coffee redesign
@@ -113,7 +113,7 @@ surf-coffee-redesign/
 │   └── mobile.html              интерактивный мобильный вайрфрейм (8 колонок)
 ├── assets/                      видео, логотипы, фото спотов и кадры презентации
 ├── docs/
-│   ├── banner.svg               баннер для README
+│   ├── cover.svg                обложка для README
 │   ├── images/                  сборные превью мобильной версии, вайрфреймов и презентации
 │   └── conventions/
 │       └── COMMIT_CONVENTION.md правила оформления коммитов
