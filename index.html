@@ -31,13 +31,13 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 
-.wrap { width: 100%; max-width: 1200px; display: flex; flex-direction: column; align-items: center; }
+.wrap { width: 100%; max-width: 1080px; display: flex; flex-direction: column; align-items: center; }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 56px;
+  margin-bottom: 40px;
 }
 .brand img { width: 54px; height: auto; display: block; }
 .brand span {
@@ -55,14 +55,22 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
+.grid-sub {
+  width: 100%;
+  max-width: calc((1080px - 40px) / 3 * 2 + 20px);
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
 
 .card {
   background: var(--tint);
-  border-radius: 32px;
-  padding: 16px 16px 24px;
+  border-radius: 28px;
+  padding: 14px 14px 20px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
   border: 2px solid transparent;
   transition: transform .2s ease, border-color .2s ease;
 }
@@ -100,9 +108,10 @@ a { color: inherit; text-decoration: none; }
 .label b {
   font-family: 'Prata', serif;
   font-weight: 400;
-  font-size: 26px;
-  line-height: 30px;
+  font-size: 22px;
+  line-height: 26px;
   color: var(--black);
+  white-space: nowrap;
 }
 .label span {
   font-size: 14px;
@@ -111,23 +120,8 @@ a { color: inherit; text-decoration: none; }
   white-space: nowrap;
 }
 
-.sub {
-  margin-top: 36px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 14px;
-  color: var(--muted);
-}
-.sub a {
-  color: var(--brand);
-  font-weight: 500;
-  transition: opacity .15s;
-}
-.sub a:hover { opacity: .7; text-decoration: underline; text-underline-offset: 4px; }
-
 @media (max-width: 900px) {
-  .grid { grid-template-columns: 1fr; max-width: 440px; }
+  .grid, .grid-sub { grid-template-columns: 1fr; max-width: 440px; }
   .brand { margin-bottom: 36px; }
   .brand span { font-size: 32px; }
   .card { border-radius: 24px; padding: 14px 14px 20px; }
@@ -159,11 +153,16 @@ a { color: inherit; text-decoration: none; }
     </a>
   </div>
 
-  <div class="sub">
-    <span>Вайрфреймы:</span>
-    <a href="wireframes/desktop.html">Десктоп</a>
-    <span>·</span>
-    <a href="wireframes/mobile.html">Мобилка</a>
+  <div class="grid-sub">
+    <a class="card" href="wireframes/desktop.html">
+      <div class="thumb"><img src="assets/pres/wf-d1.jpg" alt="Вайрфрейм десктопа"></div>
+      <div class="label"><b>Вайрфрейм десктопа</b><span>1920 px</span></div>
+    </a>
+
+    <a class="card" href="wireframes/mobile.html">
+      <div class="thumb contain"><img src="docs/images/wf-mobile-showcase.jpg" alt="Вайрфрейм мобилки"></div>
+      <div class="label"><b>Вайрфрейм мобилки</b><span>390 px</span></div>
+    </a>
   </div>
 </main>
 </body>
