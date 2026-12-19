@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surf Coffee®</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand: #5D483A;
+  --tint: #F4EFEA;
+  --white: #FFFFFF;
+  --black: #000000;
+  --muted: rgba(0, 0, 0, .52);
+  --line: rgba(93, 72, 58, .16);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Manrope', sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 32px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+.wrap { width: 100%; max-width: 1200px; display: flex; flex-direction: column; align-items: center; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 56px;
+}
+.brand img { width: 54px; height: auto; display: block; }
+.brand span {
+  font-family: 'Prata', serif;
+  font-size: 38px;
+  line-height: 1;
+  color: var(--brand);
+  letter-spacing: -0.02em;
+}
+.brand sup { font-size: .46em; vertical-align: super; margin-left: 2px; }
+
+.grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--tint);
+  border-radius: 32px;
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border: 2px solid transparent;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand);
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--white);
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform .35s ease;
+}
+.thumb.contain { background: var(--tint); }
+.thumb.contain img { object-fit: contain; }
+.card:hover .thumb img { transform: scale(1.03); }
+
+.label {
+  padding: 0 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.label b {
+  font-family: 'Prata', serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 30px;
+  color: var(--black);
+}
+.label span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.sub {
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.sub a {
+  color: var(--brand);
+  font-weight: 500;
+  transition: opacity .15s;
+}
+.sub a:hover { opacity: .7; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; max-width: 440px; }
+  .brand { margin-bottom: 36px; }
+  .brand span { font-size: 32px; }
+  .card { border-radius: 24px; padding: 14px 14px 20px; }
+  .thumb { border-radius: 16px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">
+    <img src="assets/logo-brand.svg" alt="Surf Coffee®">
+    <span>Surf Coffee<sup>®</sup></span>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="design/desktop.html">
+      <div class="thumb"><img src="assets/pres/final-d1.jpg" alt="Десктоп"></div>
+      <div class="label"><b>Десктоп</b><span>1920 px</span></div>
+    </a>
+
+    <a class="card" href="design/mobile.html">
+      <div class="thumb contain"><img src="docs/images/mobile-showcase.jpg" alt="Мобильная версия"></div>
+      <div class="label"><b>Мобилка</b><span>390 px</span></div>
+    </a>
+
+    <a class="card" href="presentation/presentation.html">
+      <div class="thumb"><img src="docs/images/presentation-slide.jpg" alt="Презентация"></div>
+      <div class="label"><b>Презентация</b><span>22 слайда</span></div>
+    </a>
+  </div>
+
+  <div class="sub">
+    <span>Вайрфреймы:</span>
+    <a href="wireframes/desktop.html">Десктоп</a>
+    <span>·</span>
+    <a href="wireframes/mobile.html">Мобилка</a>
+  </div>
+</main>
+</body>
+</html>

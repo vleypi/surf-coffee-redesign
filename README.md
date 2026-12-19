@@ -87,6 +87,7 @@ python3 -m http.server 8080
 ```
 
 После запуска доступны все страницы проекта:
+- стартовая страница-навигатор: `http://localhost:8080/`
 - финальный десктоп-лендинг: `http://localhost:8080/design/desktop.html`
 - финальная мобильная версия (iPhone 14): `http://localhost:8080/design/mobile.html`
 - интерактивная презентация (22 слайда): `http://localhost:8080/presentation/presentation.html`
@@ -105,6 +106,7 @@ python3 -m http.server 8080
 
 ```text
 surf-coffee-redesign/
+├── index.html                   стартовая страница выбора разделов
 ├── design/
 │   ├── desktop.html             финальный десктоп-лендинг (1920 px)
 │   └── mobile.html              финальная мобильная версия (iPhone 14, 390 px)
