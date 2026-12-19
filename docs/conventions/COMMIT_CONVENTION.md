@@ -25,9 +25,9 @@
 
 ## Области (scope)
 
-- `desktop` — десктопная версия лендинга (`index.html`)
-- `mobile` — мобильная версия iPhone 14 (`mobile.html`)
-- `presentation` — интерактивная презентация (`presentation.html`)
+- `desktop` — десктопная версия лендинга (`design/desktop.html`)
+- `mobile` — мобильная версия iPhone 14 (`design/mobile.html`)
+- `presentation` — интерактивная презентация (`presentation/presentation.html`)
 - `wireframes` — вайрфреймы (`wireframes/`)
 - `assets` — изображения, видео и векторная графика (`assets/`)
 - `docs` — документация и визуалы для README (`docs/`)
